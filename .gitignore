@@ -1,0 +1,13 @@
+node_modules
+dist
+.env
+.env*.local
+*.log
+packages/db/src/generated
+coverage
+.turbo
+.next
+next-env.d.ts
+
+# Uploaded images in development
+apps/api/storage
