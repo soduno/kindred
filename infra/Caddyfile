@@ -1,0 +1,15 @@
+# Local hostnames for development (apps on ports 30002 and 40002, off the usual 3000/4000): http://kindred.local and http://api.kindred.local.
+# The apps run on the host (`pnpm dev`); Caddy runs in Docker and reaches them through
+# host.docker.internal. Plain http only, so no local certificates are needed.
+{
+	auto_https off
+}
+
+http://kindred.local {
+	reverse_proxy host.docker.internal:30002
+}
+
+http://api.kindred.local {
+	# Also proxies the /ws WebSocket upgrade.
+	reverse_proxy host.docker.internal:40002
+}

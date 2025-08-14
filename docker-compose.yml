@@ -1,0 +1,38 @@
+# Local development infrastructure. The apps run on the host with `pnpm dev`;
+# Caddy (proxy) gives them the kindred.local hostnames.
+# PgBouncer is left out until traffic needs it (see the architecture plan).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: some_platform
+      POSTGRES_PASSWORD: some_platform
+      POSTGRES_DB: some_platform
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U some_platform"]
+      interval: 2s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    volumes: [redisdata:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 20
+
+  # Serves http://kindred.local (frontend) and http://api.kindred.local (API) on port 80.
+  # Needs both names pointing at 127.0.0.1 in the hosts file (see README).
+  proxy:
+    image: caddy:2-alpine
+    ports: ["80:80"]
+    volumes: ["./infra/Caddyfile:/etc/caddy/Caddyfile:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+volumes:
+  pgdata:
+  redisdata:
