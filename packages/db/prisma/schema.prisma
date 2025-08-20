@@ -1,0 +1,678 @@
+// Data model from the agreed architecture plan.
+// - IDs are UUIDv7 (time-sortable), so `id` doubles as the sort/pagination key.
+// - Counters are denormalized onto parent rows; never COUNT(*) on a read path.
+// - Partial indexes Prisma can't express are added by hand in the migration SQL.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Users and settings ──────────────────────────────────────────────────────
+
+/// Who may post on someone's wall. "friends" means we follow each other; "me" means nobody else.
+enum WallPolicy {
+  everyone
+  followers
+  friends
+  me
+
+  @@map("wall_policy")
+}
+
+model User {
+  id                   String     @id @default(uuid(7)) @db.Uuid
+  handle               String     @unique @db.Citext
+  /// Nullable only for accounts made before email was required; sign-up always sets it.
+  email                String?    @unique @db.Citext
+  displayName          String     @map("display_name")
+  avatarUrl            String?    @map("avatar_url")
+  bio                  String?
+  location             String?
+  /// ISO 3166-1 alpha-2, from sign-up.
+  country              String?    @db.Char(2)
+  passwordHash         String     @map("password_hash")
+  passwordChangedAt    DateTime?  @map("password_changed_at") @db.Timestamptz(3)
+  /// Set when the activation link (or a password reset link) proves the email is theirs; null can't log in.
+  emailVerifiedAt      DateTime?  @map("email_verified_at") @db.Timestamptz(3)
+  isPrivate           Boolean    @default(false) @map("is_private")
+  wallPolicy           WallPolicy @default(followers) @map("wall_policy")
+  wallRequiresApproval Boolean    @default(false) @map("wall_requires_approval")
+  wallShowReposts      Boolean    @default(true) @map("wall_show_reposts")
+  wallShowTagged       Boolean    @default(true) @map("wall_show_tagged")
+  followerCount        Int        @default(0) @map("follower_count")
+  followingCount       Int        @default(0) @map("following_count")
+  postCount            Int        @default(0) @map("post_count")
+  /// When their last realtime connection closed; null while never seen. Online itself lives in Redis.
+  lastSeenAt           DateTime?  @map("last_seen_at") @db.Timestamptz(3)
+  createdAt            DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  feedSettings       UserFeedSettings?
+  refreshTokens      RefreshToken[]
+  passwordResets     PasswordResetToken[]
+  activationTokens   ActivationToken[]
+  mutes              Mute[]               @relation("muter")
+  mutedBy            Mute[]               @relation("muted")
+  following          Follow[]             @relation("follower")
+  followers          Follow[]             @relation("followee")
+  sentRequests       FollowRequest[]      @relation("requester")
+  receivedRequests   FollowRequest[]      @relation("target")
+  posts              Post[]               @relation("author")
+  wallPosts          Post[]               @relation("wallOwner")
+  reactions          Reaction[]
+  conversationsAsA   Conversation[]       @relation("userA")
+  conversationsAsB   Conversation[]       @relation("userB")
+  memberships        ConversationMember[]
+  sentMessages       Message[]
+  messageReactions   MessageReaction[]
+  notifications      Notification[]       @relation("recipient")
+  actedNotifications Notification[]       @relation("actor")
+  notificationActs   NotificationActor[]  @relation("notificationActor")
+  stories            Story[]
+  storyViews         StoryView[]
+  storyVotes         StoryVote[]
+  storyReactions     StoryReaction[]
+  media              Media[]
+  closeFriends       CloseFriend[]        @relation("closeFriendOwner")
+  closeFriendOf      CloseFriend[]        @relation("closeFriend")
+  engagementEvents   EngagementEvent[]
+  settings           UserSettings?
+  /// Listings I've saved; kept with the saves so the Marketplace badge never counts.
+  savedListingCount  Int                  @default(0) @map("saved_listing_count")
+  listings           Listing[]
+  listingSaves       ListingSave[]
+  communities        CommunityMember[]
+
+  @@map("users")
+}
+
+enum FeedTab {
+  following
+  for_you
+
+  @@map("feed_tab")
+}
+
+/// Who may start a conversation with someone.
+enum DmAudience {
+  everyone
+  followers
+  nobody
+
+  @@map("dm_audience")
+}
+
+/// Privacy and notification preferences. No row means every default.
+model UserSettings {
+  userId          String     @id @map("user_id") @db.Uuid
+  showOnline      Boolean    @default(true) @map("show_online")
+  findableByEmail Boolean    @default(true) @map("findable_by_email")
+  dmAudience      DmAudience @default(everyone) @map("dm_audience")
+  notifyReactions Boolean    @default(true) @map("notify_reactions")
+  notifyReplies   Boolean    @default(true) @map("notify_replies")
+  notifyFollows   Boolean    @default(true) @map("notify_follows")
+  notifyMessages  Boolean    @default(true) @map("notify_messages")
+  emailDigest     Boolean    @default(false) @map("email_digest")
+  showSensitive   Boolean    @default(false) @map("show_sensitive")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model UserFeedSettings {
+  userId      String   @id @map("user_id") @db.Uuid
+  defaultTab  FeedTab  @default(following) @map("default_tab")
+  hideReplies Boolean  @default(false) @map("hide_replies")
+  hideReposts Boolean  @default(false) @map("hide_reposts")
+  mutedWords  String[] @default([]) @map("muted_words")
+  topics      String[] @default([])
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_feed_settings")
+}
+
+model Mute {
+  userId      String   @map("user_id") @db.Uuid
+  mutedUserId String   @map("muted_user_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user      User @relation("muter", fields: [userId], references: [id], onDelete: Cascade)
+  mutedUser User @relation("muted", fields: [mutedUserId], references: [id], onDelete: Cascade)
+
+  @@id([userId, mutedUserId])
+  @@map("mutes")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  /// One family per login: every rotated token in it is the same "session" (device).
+  family    String    @db.Uuid
+  /// The browser that holds the session, for the "Active sessions" list.
+  userAgent String?   @map("user_agent")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([family])
+  @@map("refresh_tokens")
+}
+
+/// Single-use, short-lived; only the SHA-256 of the token is stored.
+model PasswordResetToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+/** Emailed at sign-up; single-use, and only the SHA-256 of the token is stored. */
+model ActivationToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("activation_tokens")
+}
+
+// ─── Social graph ────────────────────────────────────────────────────────────
+
+model Follow {
+  followerId String   @map("follower_id") @db.Uuid
+  followeeId String   @map("followee_id") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  follower User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followee User @relation("followee", fields: [followeeId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followeeId])
+  @@index([followeeId, followerId])
+  @@map("follows")
+}
+
+/// A follow on a private account waits here until the target approves it.
+model FollowRequest {
+  requesterId String   @map("requester_id") @db.Uuid
+  targetId    String   @map("target_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  requester User @relation("requester", fields: [requesterId], references: [id], onDelete: Cascade)
+  target    User @relation("target", fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@id([targetId, requesterId])
+  @@map("follow_requests")
+}
+
+// ─── Posts and reactions ─────────────────────────────────────────────────────
+
+enum WallStatus {
+  approved
+  pending
+  rejected
+
+  @@map("wall_status")
+}
+
+model Post {
+  id            String      @id @default(uuid(7)) @db.Uuid
+  authorId      String      @map("author_id") @db.Uuid
+  /// null = posted to the author's own feed; set = posted on someone's profile wall.
+  wallOwnerId   String?     @map("wall_owner_id") @db.Uuid
+  wallStatus    WallStatus? @map("wall_status")
+  /// Set for a discussion: a titled post in a community.
+  communityId   String?     @map("community_id") @db.Uuid
+  title         String?
+  pinned        Boolean     @default(false)
+  body          String
+  media         Json?
+  replyToId     String?     @map("reply_to_id") @db.Uuid
+  replyCount    Int         @default(0) @map("reply_count")
+  lastReplyAt   DateTime?   @map("last_reply_at") @db.Timestamptz(3)
+  repostCount   Int         @default(0) @map("repost_count")
+  reactionTotal Int         @default(0) @map("reaction_total")
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  deletedAt     DateTime?   @map("deleted_at") @db.Timestamptz(3)
+
+  author         User                @relation("author", fields: [authorId], references: [id], onDelete: Cascade)
+  wallOwner      User?               @relation("wallOwner", fields: [wallOwnerId], references: [id], onDelete: Cascade)
+  community      Community?          @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  replyTo        Post?               @relation("replies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies        Post[]              @relation("replies")
+  reactions      Reaction[]
+  reactionCounts PostReactionCount[]
+  engagement     EngagementEvent[]
+
+  // Partial indexes (author timeline, approved wall, pending wall queue) are in migration SQL.
+  @@index([replyToId, id])
+  @@map("posts")
+}
+
+/// Draft set from Design; adding a kind later is a one-line enum migration.
+enum ReactionKind {
+  love
+  haha
+  fire
+  wow
+  sad
+  dislike
+
+  @@map("reaction_kind")
+}
+
+/// One reaction per user per post; changing kind moves one count between kinds.
+model Reaction {
+  postId    String       @map("post_id") @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  kind      ReactionKind
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("reactions")
+}
+
+model PostReactionCount {
+  postId String       @map("post_id") @db.Uuid
+  kind   ReactionKind
+  count  Int          @default(0)
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([postId, kind])
+  @@map("post_reaction_counts")
+}
+
+// ─── Direct messages (1:1 in v1) ─────────────────────────────────────────────
+
+/// 1:1 conversation; user_a_id < user_b_id so each pair has exactly one row.
+/// conversation_members keeps group chats possible later without moving messages.
+model Conversation {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  userAId       String    @map("user_a_id") @db.Uuid
+  userBId       String    @map("user_b_id") @db.Uuid
+  lastMessageId String?   @map("last_message_id") @db.Uuid
+  lastMessageAt DateTime? @map("last_message_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  userA    User                 @relation("userA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB    User                 @relation("userB", fields: [userBId], references: [id], onDelete: Cascade)
+  members  ConversationMember[]
+  messages Message[]
+
+  @@unique([userAId, userBId])
+  @@map("conversations")
+}
+
+model ConversationMember {
+  conversationId    String  @map("conversation_id") @db.Uuid
+  userId            String  @map("user_id") @db.Uuid
+  lastReadMessageId String? @map("last_read_message_id") @db.Uuid
+  /// Messages from the other person since lastReadMessageId; the inbox and the sidebar badge read this.
+  unreadCount       Int     @default(0) @map("unread_count")
+  muted             Boolean @default(false)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+  @@index([userId, conversationId])
+  @@map("conversation_members")
+}
+
+model Message {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  conversationId String   @map("conversation_id") @db.Uuid
+  senderId       String   @map("sender_id") @db.Uuid
+  body           String
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  conversation Conversation      @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       User              @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  reactions    MessageReaction[]
+
+  @@index([conversationId, id(sort: Desc)])
+  @@map("messages")
+}
+
+/** Love or Dislike on a message, one per person; the primary key serves "reactions on these messages". */
+model MessageReaction {
+  messageId String       @map("message_id") @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  kind      ReactionKind
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  message Message @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([messageId, userId])
+  @@map("message_reactions")
+}
+
+// ─── Notifications and engagement ────────────────────────────────────────────
+
+enum NotificationType {
+  reaction
+  reply
+  follow
+  follow_request
+  wall_post
+  mention
+
+  @@map("notification_type")
+}
+
+/// Grouped by group_key ("Anna and 12 others reacted to your post").
+model Notification {
+  id           String           @id @default(uuid(7)) @db.Uuid
+  recipientId  String           @map("recipient_id") @db.Uuid
+  type         NotificationType
+  actorId      String           @map("actor_id") @db.Uuid
+  actorCount   Int              @default(0) @map("actor_count")
+  subjectId    String?          @map("subject_id") @db.Uuid
+  groupKey     String           @map("group_key")
+  /// Set while everyone in the group reacted the same way.
+  reactionKind ReactionKind?    @map("reaction_kind")
+  readAt       DateTime?        @map("read_at") @db.Timestamptz(3)
+  /// Bumped when someone joins the group, so the list is ordered by latest activity.
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  recipient User                @relation("recipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  actor     User                @relation("actor", fields: [actorId], references: [id], onDelete: Cascade)
+  actors    NotificationActor[]
+
+  // Unread partial index and unread-group uniqueness are in migration SQL.
+  @@index([recipientId, id(sort: Desc)])
+  @@map("notifications")
+}
+
+enum EngagementType {
+  view
+  reaction
+  reply
+
+  @@map("engagement_type")
+}
+
+/// Append-only log that feeds the later For You ranking.
+model EngagementEvent {
+  id        String         @id @default(uuid(7)) @db.Uuid
+  userId    String         @map("user_id") @db.Uuid
+  postId    String         @map("post_id") @db.Uuid
+  type      EngagementType
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+  @@map("engagement_events")
+}
+
+enum StoryBackground {
+  tomato
+  deep_red
+  panel
+  night
+  light
+
+  @@map("story_background")
+}
+
+enum StoryFont {
+  bold
+  classic
+  mono
+
+  @@map("story_font")
+}
+
+enum StoryAudience {
+  public
+  followers
+  close_friends
+
+  @@map("story_audience")
+}
+
+/// A text story, visible for 24 hours. Counters are kept in step with the views, votes and reactions tables.
+model Story {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  authorId      String          @map("author_id") @db.Uuid
+  body          String
+  background    StoryBackground
+  font          StoryFont
+  audience      StoryAudience
+  location      String?
+  /// A handle shown as an @mention sticker.
+  mention       String?
+  /// A photo story; the text is then an optional caption.
+  mediaId       String?         @map("media_id") @db.Uuid
+  hasPoll       Boolean         @default(false) @map("has_poll")
+  pollYes       Int             @default(0) @map("poll_yes")
+  pollNo        Int             @default(0) @map("poll_no")
+  viewCount     Int             @default(0) @map("view_count")
+  reactionCount Int             @default(0) @map("reaction_count")
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt     DateTime        @map("expires_at") @db.Timestamptz(3)
+
+  author    User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  media     Media?          @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  views     StoryView[]
+  votes     StoryVote[]
+  reactions StoryReaction[]
+
+  @@index([authorId, expiresAt])
+  @@map("stories")
+}
+
+model StoryView {
+  storyId   String   @map("story_id") @db.Uuid
+  viewerId  String   @map("viewer_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  story  Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  viewer User  @relation(fields: [viewerId], references: [id], onDelete: Cascade)
+
+  @@id([storyId, viewerId])
+  @@map("story_views")
+}
+
+model StoryVote {
+  storyId   String   @map("story_id") @db.Uuid
+  voterId   String   @map("voter_id") @db.Uuid
+  yes       Boolean
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  story Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  voter User  @relation(fields: [voterId], references: [id], onDelete: Cascade)
+
+  @@id([storyId, voterId])
+  @@map("story_votes")
+}
+
+model StoryReaction {
+  storyId   String       @map("story_id") @db.Uuid
+  userId    String       @map("user_id") @db.Uuid
+  kind      ReactionKind
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  story Story @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([storyId, userId])
+  @@map("story_reactions")
+}
+
+/// An uploaded image, stored as `<id>.webp` in the media directory.
+model Media {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  ownerId   String   @map("owner_id") @db.Uuid
+  width     Int
+  height    Int
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner         User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  stories       Story[]
+  listingPhotos ListingPhoto[]
+
+  @@index([ownerId])
+  @@map("media")
+}
+
+/// People who see my "close friends" stories.
+model CloseFriend {
+  ownerId   String   @map("owner_id") @db.Uuid
+  friendId  String   @map("friend_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  owner  User @relation("closeFriendOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  friend User @relation("closeFriend", fields: [friendId], references: [id], onDelete: Cascade)
+
+  @@id([ownerId, friendId])
+  @@index([friendId])
+  @@map("close_friends")
+}
+
+/// Everyone behind a grouped notification; the newest two are shown by name.
+model NotificationActor {
+  notificationId String   @map("notification_id") @db.Uuid
+  actorId        String   @map("actor_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  actor        User         @relation("notificationActor", fields: [actorId], references: [id], onDelete: Cascade)
+
+  @@id([notificationId, actorId])
+  @@map("notification_actors")
+}
+
+enum ListingCategory {
+  music
+  bikes
+  home
+  cameras
+  clothes
+  tech
+
+  @@map("listing_category")
+}
+
+model Listing {
+  id          String          @id @default(uuid(7)) @db.Uuid
+  sellerId    String          @map("seller_id") @db.Uuid
+  title       String
+  description String          @default("")
+  /// In minor units (øre).
+  priceAmount Int             @map("price_amount")
+  currency    String          @default("DKK")
+  category    ListingCategory
+  area        String
+  city        String
+  condition   String?
+  delivery    String
+  payment     String?
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  deletedAt   DateTime?       @map("deleted_at") @db.Timestamptz(3)
+
+  seller User           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  photos ListingPhoto[]
+  saves  ListingSave[]
+
+  // Partial indexes for the live list (all and per category) and the title search are in migration SQL.
+  @@map("listings")
+}
+
+model ListingPhoto {
+  listingId String @map("listing_id") @db.Uuid
+  position  Int
+  mediaId   String @map("media_id") @db.Uuid
+  caption   String @default("")
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  media   Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, position])
+  @@map("listing_photos")
+}
+
+model ListingSave {
+  userId    String   @map("user_id") @db.Uuid
+  listingId String   @map("listing_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([userId, listingId])
+  @@index([listingId])
+  @@map("listing_saves")
+}
+
+enum DiscussionTopic {
+  dev
+  music
+  design
+  photography
+  local
+
+  @@map("discussion_topic")
+}
+
+model Community {
+  id          String          @id @default(uuid(7)) @db.Uuid
+  slug        String          @unique
+  name        String
+  topic       DiscussionTopic
+  description String          @default("")
+  /// Kept with the memberships so lists never count.
+  memberCount Int             @default(0) @map("member_count")
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  members     CommunityMember[]
+  discussions Post[]
+
+  @@map("communities")
+}
+
+model CommunityMember {
+  communityId String   @map("community_id") @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  joinedAt    DateTime @default(now()) @map("joined_at") @db.Timestamptz(3)
+  /// Discussions started after this are "new" in Your communities.
+  lastReadAt  DateTime @default(now()) @map("last_read_at") @db.Timestamptz(3)
+
+  community Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([communityId, userId])
+  @@index([userId])
+  @@map("community_members")
+}
