@@ -1,0 +1,41 @@
+export interface SeedRandom {
+  between(min: number, max: number): number;
+  int(min: number, max: number): number;
+  chance(probability: number): boolean;
+  pick<T>(items: readonly T[]): T;
+  sample<T>(items: readonly T[], count: number): T[];
+}
+
+/** Mulberry32: the same seed gives the same sample data on every run. */
+export function createRandom(seed: number): SeedRandom {
+  let state = seed >>> 0;
+
+  const next = (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  const between = (min: number, max: number): number => min + next() * (max - min);
+  const int = (min: number, max: number): number => Math.floor(between(min, max + 1));
+
+  const pick = <T>(items: readonly T[]): T => {
+    const item = items[int(0, items.length - 1)];
+    if (item === undefined) throw new Error("Cannot pick from an empty list");
+    return item;
+  };
+
+  const sample = <T>(items: readonly T[], count: number): T[] => {
+    const pool = [...items];
+    const picked: T[] = [];
+    while (picked.length < count && pool.length > 0) {
+      const [item] = pool.splice(int(0, pool.length - 1), 1);
+      if (item !== undefined) picked.push(item);
+    }
+    return picked;
+  };
+
+  return { between, int, chance: (probability) => next() < probability, pick, sample };
+}
