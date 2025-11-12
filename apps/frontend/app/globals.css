@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* static: emit every token, since SCSS also reads them as plain var() (gradients, flex-basis). */
+@theme static {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --color-canvas: #121417;
+  --color-surface: #1a1d21;
+  --color-field: #22262b;
+  --color-line: #2f343b;
+  --color-line-subtle: #23272d;
+  --color-fg: #edeef0;
+  --color-body: #b8bdc5;
+  --color-muted: #8a919c;
+  --color-brand: #e5574a;
+  --color-brand-hover: #c94a3f;
+  --color-brand-deep: #c94a3f;
+  --color-brand-pale: #f08a7e;
+  --color-brand-mist: #f3a196;
+  --color-on-brand: #ffffff;
+  --color-link: #f08a7e;
+  --color-success: #5bc48a;
+  --color-scrim: #1f1b1d;
+  --color-divider: #1f2328;
+  --color-hover: #1f2227;
+  --color-raised: #2b2f35;
+  --color-copy: #dde0e4;
+  --color-faint: #5e6570;
+  --color-dim: #6b727d;
+  --color-avatar-rose: #3a2a2c;
+  --color-avatar-slate: #2b2f35;
+  --color-avatar-plum: #2f2b36;
+  --color-avatar-sand: #33302b;
+  --color-group-wine: #9a3a33;
+  --color-group-steel: #3a3f47;
+  --color-cover-ember: #2a1e1d;
+  --color-cover-plum: #22161a;
+  --color-cover-dusk: #1e1517;
+  --color-cover-night: #16171e;
+  --color-void: #050608;
+  --color-panel: #1e2126;
+
+  --text-display: clamp(40px, 5vw, 64px);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+  --text-title: 32px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 800;
+  --text-page: 28px;
+  --text-page--line-height: 1.2;
+  --text-page--letter-spacing: -0.025em;
+  --text-page--font-weight: 800;
+  --text-profile: 26px;
+  --text-profile--line-height: 1.2;
+  --text-profile--letter-spacing: -0.02em;
+  --text-profile--font-weight: 800;
+  --text-logo: 20px;
+  --text-logo--line-height: 1.2;
+  --text-logo--letter-spacing: -0.02em;
+  --text-logo--font-weight: 800;
+  --text-group: 30px;
+  --text-group--line-height: 1.2;
+  --text-group--letter-spacing: -0.02em;
+  --text-group--font-weight: 800;
+  --text-story: 30px;
+  --text-story--line-height: 1.3;
+  --text-story--letter-spacing: -0.02em;
+  --text-story--font-weight: 800;
+  --text-price: 28px;
+  --text-price--line-height: 1.1;
+  --text-price--font-weight: 800;
+  --text-listing: 22px;
+  --text-listing--line-height: 1.3;
+  --text-listing--font-weight: 800;
+  --text-feature: 19px;
+  --text-feature--line-height: 1.55;
+  --text-feature--font-weight: 400;
+  --text-thread: 17px;
+  --text-thread--line-height: 1.35;
+  --text-thread--font-weight: 800;
+  --text-name: 16px;
+  --text-name--line-height: 1.3;
+  --text-name--font-weight: 700;
+  --text-section: 16px;
+  --text-section--line-height: 1.3;
+  --text-section--font-weight: 700;
+  --text-post: 16.5px;
+  --text-post--line-height: 1.7;
+  --text-post--font-weight: 450;
+  --text-bubble: 15.5px;
+  --text-bubble--line-height: 1.6;
+  --text-bubble--font-weight: 400;
+  --text-nav: 15px;
+  --text-nav--line-height: 1.2;
+  --text-nav--font-weight: 600;
+  --text-avatar-cover: 38px;
+  --text-avatar-cover--line-height: 1;
+  --text-avatar-cover--font-weight: 800;
+  --text-count: 12px;
+  --text-count--line-height: 1.2;
+  --text-count--font-weight: 700;
+  --text-badge: 10px;
+  --text-badge--line-height: 1;
+  --text-badge--font-weight: 700;
+  --text-wordmark: 18px;
+  --text-wordmark--line-height: 1.2;
+  --text-wordmark--font-weight: 800;
+  --text-cta: 16px;
+  --text-cta--line-height: 1.2;
+  --text-cta--font-weight: 700;
+  --text-input: 15px;
+  --text-input--line-height: 1.4;
+  --text-input--font-weight: 400;
+  --text-lead: 14px;
+  --text-lead--line-height: 1.6;
+  --text-lead--font-weight: 400;
+  --text-action: 14px;
+  --text-action--line-height: 1.2;
+  --text-action--font-weight: 600;
+  --text-note: 13px;
+  --text-note--line-height: 1.5;
+  --text-note--font-weight: 400;
+  --text-label: 13px;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 600;
+  --text-hint: 12px;
+  --text-hint--line-height: 1.4;
+  --text-hint--font-weight: 500;
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.06em;
+  --text-eyebrow--font-weight: 700;
+
+  --radius-panel: 32px;
+  --radius-tile: 18px;
+  --radius-field: 14px;
+  --radius-section: 28px;
+  --radius-card: 20px;
+  --radius-bubble: 18px;
+  --radius-control: 12px;
+  --radius-cover: 26px;
+  --radius-popover: 16px;
+  --radius-banner: 22px;
+
+  --spacing-sidebar: 272px;
+  --spacing-aside: 320px;
+  --spacing-inbox: 340px;
+  --spacing-chat-header: 84px;
+  --spacing-cover: 180px;
+  --spacing-group-cover: 230px;
+  --spacing-card-cover: 96px;
+  --spacing-hub-aside: 310px;
+  --spacing-group-aside: 330px;
+  --spacing-group-chip: 52px;
+  --spacing-cover-mark: 420px;
+  --spacing-story-width: 440px;
+  --spacing-story-height: 782px;
+  --spacing-story-side-width: 190px;
+  --spacing-story-side-height: 338px;
+  --spacing-preview-width: 340px;
+  --spacing-preview-height: 604px;
+  --spacing-settings-nav: 220px;
+  --spacing-listing-aside: 360px;
+  --spacing-dock-list: 300px;
+  --spacing-dock-window: 320px;
+  --spacing-dock-body: 300px;
+  --spacing-nav-item: 46px;
+  --spacing-control: 38px;
+  --spacing-composer: 48px;
+  --spacing-message-input: 52px;
+  --spacing-field: 50px;
+  --spacing-button: 54px;
+  --spacing-tile: 56px;
+  --spacing-auth-hero-min: 420px;
+
+  --container-auth-form: 380px;
+  --container-auth-step: 400px;
+  --container-auth-wide: 420px;
+  --container-hero-copy: 420px;
+  --container-auth-hero: 520px;
+  --container-page: 1440px;
+  --container-feed: 640px;
+  --container-list: 720px;
+  --container-hub: 1120px;
+  --container-post: 680px;
+  --container-market: 1080px;
+  --container-settings: 980px;
+  --container-create: 1000px;
+  --container-listing-card: 220px;
+  --container-similar-card: 200px;
+  --container-detail-cell: 180px;
+  --container-choice-text: 220px;
+  --container-people: 760px;
+  --container-hub-main: 560px;
+  --container-group-card: 250px;
+  --container-panel: 380px;
+  --container-panel-min: 300px;
+  --container-wall: 420px;
+  --container-bio: 620px;
+
+  --shadow-cta: 0 10px 24px rgb(229 87 74 / 0.35);
+  --shadow-cta-hover: 0 14px 30px rgb(229 87 74 / 0.45);
+  --shadow-lift: 0 8px 20px rgb(0 0 0 / 0.35);
+  --shadow-ring-brand: 0 0 0 3px #121417, 0 0 0 5px #e5574a;
+  --shadow-ring-quiet: 0 0 0 3px #121417, 0 0 0 5px #2f343b;
+  --shadow-ring-cover: 0 0 0 5px #121417;
+  --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-popover: 0 12px 30px rgb(0 0 0 / 0.5);
+  --shadow-story: 0 30px 80px rgb(0 0 0 / 0.7);
+
+  /* How long one story frame shows before the next; the bar's animationend advances the viewer. */
+  --animate-story-fill: story-fill 6s linear forwards;
+
+  /* A row that just arrived live glows in brand once, then settles. */
+  --animate-flash: flash 1.6s ease-out;
+
+  @keyframes flash {
+    from {
+      background-color: color-mix(in oklab, var(--color-brand) 22%, transparent);
+    }
+  }
+
+  @keyframes story-fill {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  --shadow-preview: 0 24px 60px rgb(0 0 0 / 0.55);
+  --shadow-dock: 0 -10px 40px rgb(0 0 0 / 0.55);
+  --shadow-swatch: 0 0 0 2px #1a1d21, 0 0 0 4px #e5574a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-canvas font-sans text-fg antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-fg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --default-transition-duration: 0s;
+  }
+}

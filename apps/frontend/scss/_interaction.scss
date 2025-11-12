@@ -1,0 +1,21 @@
+@mixin hover {
+  @apply transition;
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    @content;
+  }
+}
+
+@mixin press {
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    @apply scale-98;
+  }
+}
+
+@mixin link {
+  @apply text-link transition;
+
+  &:hover {
+    @apply text-fg;
+  }
+}

@@ -1,0 +1,19 @@
+@mixin field-label {
+  @apply flex flex-col gap-1.5 text-label text-fg;
+}
+
+@mixin field-control {
+  @apply h-field w-full rounded-field border border-line bg-field px-4 text-input text-fg transition;
+
+  &::placeholder {
+    @apply text-muted;
+  }
+
+  &:hover:not(:focus) {
+    @apply border-muted;
+  }
+
+  &:focus-visible {
+    @apply border-brand outline-2 outline-offset-1 outline-brand;
+  }
+}
