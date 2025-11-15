@@ -1,0 +1,42 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.menu_button {
+  @apply relative;
+
+  &_trigger {
+    @apply flex size-control cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-muted;
+
+    &[data-custom="true"] {
+      @apply h-10.5 w-auto gap-2 rounded-full border border-line bg-surface px-4.5 text-label text-fg;
+    }
+
+    @include hover {
+      @apply bg-field text-fg;
+    }
+
+    &[aria-expanded="true"] {
+      @apply bg-field text-fg;
+    }
+  }
+
+  &_list {
+    @apply absolute top-full right-0 z-30 mt-1.5 flex min-w-50 flex-col gap-0.5 rounded-popover border border-line bg-field p-1.5 shadow-popover;
+
+    &[data-align="start"] {
+      @apply right-auto left-0;
+    }
+  }
+
+  &_item {
+    @apply flex h-9.5 cursor-pointer items-center gap-2.5 rounded-control border-0 bg-transparent px-3 text-left text-action text-fg;
+
+    @include hover {
+      @apply bg-brand/12;
+    }
+
+    &[data-danger="true"] {
+      @apply text-brand-pale;
+    }
+  }
+}
