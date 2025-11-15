@@ -1,0 +1,32 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.icon_button {
+  @apply flex size-control shrink-0 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-muted;
+
+  &[data-size="sm"] {
+    @apply size-7.5 rounded-full;
+  }
+
+  &[data-size="lg"] {
+    @apply size-message-input rounded-field;
+  }
+
+  &[data-tone="brand"] {
+    @apply bg-brand text-on-brand;
+  }
+
+  @include hover {
+    @apply bg-field text-fg;
+  }
+
+  &[data-tone="brand"]:hover:not(:disabled) {
+    @apply bg-brand-hover text-on-brand;
+  }
+
+  @include press;
+
+  &:disabled {
+    @apply cursor-not-allowed bg-surface text-faint;
+  }
+}
