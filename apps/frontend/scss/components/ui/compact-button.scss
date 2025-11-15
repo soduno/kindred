@@ -1,0 +1,36 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.compact_button {
+  @apply flex h-9 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 text-label text-fg no-underline;
+
+  &[data-size="md"] {
+    @apply h-10.5 px-4.5;
+  }
+
+  &[data-size="lg"] {
+    @apply h-composer rounded-field px-5.5 text-action;
+  }
+
+  &[data-tone="brand"] {
+    @apply border-transparent bg-brand text-on-brand;
+  }
+
+  &[data-tone="brand"]:disabled {
+    @apply cursor-not-allowed bg-field text-faint opacity-100;
+  }
+
+  @include hover {
+    @apply -translate-y-0.5 border-muted;
+  }
+
+  &[data-tone="brand"]:hover:not(:disabled) {
+    @apply border-transparent bg-brand-hover;
+  }
+
+  @include press;
+
+  &:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
