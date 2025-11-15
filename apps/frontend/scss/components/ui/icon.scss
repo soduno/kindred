@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.icon {
+  @apply size-5 shrink-0;
+
+  &[data-size="xs"] {
+    @apply size-3;
+  }
+
+  &[data-size="sm"] {
+    @apply size-4;
+  }
+
+  &[data-size="lg"] {
+    @apply size-6.5;
+  }
+
+  &[data-size="xl"] {
+    @apply size-7;
+  }
+
+  &[data-size="xxl"] {
+    @apply size-8;
+  }
+
+  &[data-size="hero"] {
+    @apply size-10;
+  }
+}

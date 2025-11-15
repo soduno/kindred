@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.brand_mark {
+  @apply flex items-center gap-2.5;
+
+  &_name {
+    @apply text-wordmark;
+  }
+}
