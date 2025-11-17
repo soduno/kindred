@@ -1,0 +1,12 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.primary_link {
+  @apply flex h-button w-full items-center justify-center rounded-full bg-brand px-6 text-cta text-on-brand no-underline shadow-cta;
+
+  @include hover {
+    @apply -translate-y-0.5 bg-brand-hover shadow-cta-hover;
+  }
+
+  @include press;
+}

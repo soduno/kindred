@@ -1,0 +1,24 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.primary_button {
+  @apply flex h-button w-full cursor-pointer items-center justify-center rounded-full border-0 bg-brand px-6 text-cta text-on-brand shadow-cta;
+
+  @include hover {
+    @apply -translate-y-0.5 bg-brand-hover shadow-cta-hover;
+  }
+
+  @include press;
+
+  &:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  &:disabled:not([aria-busy="true"]) {
+    @apply bg-line-subtle text-muted shadow-none;
+  }
+
+  &[aria-busy="true"] {
+    @apply cursor-progress;
+  }
+}
