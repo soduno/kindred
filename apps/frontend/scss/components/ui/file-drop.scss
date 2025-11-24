@@ -1,0 +1,30 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.file_drop {
+  @apply flex h-24 cursor-pointer items-center justify-center gap-3 rounded-field border border-dashed border-line text-body;
+
+  @include hover {
+    @apply border-brand bg-brand/10 text-fg;
+  }
+
+  &:has(:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-fg;
+  }
+
+  &_input {
+    @apply sr-only;
+  }
+
+  &_text {
+    @apply flex flex-col;
+  }
+
+  &_label {
+    @apply text-action;
+  }
+
+  &_hint {
+    @apply text-hint text-muted;
+  }
+}

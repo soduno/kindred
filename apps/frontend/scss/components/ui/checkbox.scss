@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.checkbox {
+  @apply flex cursor-pointer items-start gap-2.5 text-note text-body;
+
+  &_input {
+    @apply mt-px size-4.5 shrink-0 cursor-pointer accent-brand;
+  }
+}
