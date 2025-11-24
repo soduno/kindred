@@ -1,0 +1,18 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.text_button {
+  @apply cursor-pointer border-0 bg-transparent px-0 py-1.5 text-action text-link;
+
+  &[data-tone="muted"] {
+    @apply text-muted;
+  }
+
+  @include hover {
+    @apply text-fg;
+  }
+
+  &:disabled {
+    @apply cursor-default text-muted;
+  }
+}

@@ -1,0 +1,7 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.text_link {
+  @include link;
+  @apply font-semibold no-underline;
+}
