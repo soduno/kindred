@@ -1,0 +1,11 @@
+@use "../../forms" as *;
+@reference "../../../app/globals.css";
+
+.select_field {
+  @include field-label;
+
+  &_control {
+    @include field-control;
+    @apply cursor-pointer appearance-auto;
+  }
+}

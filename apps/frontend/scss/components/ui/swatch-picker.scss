@@ -1,0 +1,66 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.swatch_picker {
+  @apply m-0 flex min-w-0 flex-col gap-2 border-0 p-0;
+
+  &_legend {
+    @apply mb-2 p-0 text-label text-body;
+  }
+
+  &_row {
+    @apply flex gap-2.5;
+  }
+
+  &_swatch {
+    @apply size-9 cursor-pointer rounded-full border border-line;
+
+    &[data-swatch="brand"] {
+      @apply bg-brand;
+    }
+
+    &[data-swatch="brand-deep"] {
+      @apply bg-brand-deep;
+    }
+
+    &[data-swatch="field"] {
+      @apply bg-field;
+    }
+
+    &[data-swatch="canvas"] {
+      @apply bg-canvas;
+    }
+
+    &[data-swatch="light"] {
+      @apply bg-fg;
+    }
+
+    &[data-swatch="wine"] {
+      @apply bg-group-wine;
+    }
+
+    &[data-swatch="rose"] {
+      @apply bg-avatar-rose;
+    }
+
+    &[data-swatch="plum"] {
+      @apply bg-avatar-plum;
+    }
+
+    &[data-swatch="sand"] {
+      @apply bg-avatar-sand;
+    }
+
+    &[data-swatch="steel"] {
+      @apply bg-group-steel;
+    }
+
+    @include hover {
+      @apply -translate-y-0.5;
+    }
+
+    &[aria-pressed="true"] {
+      @apply shadow-swatch;
+    }
+  }
+}
