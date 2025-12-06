@@ -1,0 +1,5 @@
+@reference "../../../app/globals.css";
+
+.form_error {
+  @apply m-0 rounded-field border border-brand/40 bg-brand/15 px-4 py-3 text-note text-brand-pale;
+}

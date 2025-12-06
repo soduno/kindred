@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+.inline_field {
+  @apply block min-w-0 flex-1;
+
+  &_label {
+    @apply sr-only;
+  }
+
+  &_input {
+    @apply h-composer w-full rounded-field border border-transparent bg-field px-4.5 text-input text-fg transition;
+
+    &[data-size="sm"] {
+      @apply h-control rounded-full border-line px-3.5 text-note;
+    }
+
+    &[data-size="lg"] {
+      @apply h-message-input rounded-bubble bg-surface px-5;
+    }
+
+    &::placeholder {
+      @apply text-muted;
+    }
+
+    &:hover {
+      @apply border-line;
+    }
+
+    &:focus-visible {
+      @apply border-brand outline-2 outline-offset-1 outline-brand;
+    }
+  }
+}
