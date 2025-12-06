@@ -1,0 +1,34 @@
+@use "../../forms" as *;
+@reference "../../../app/globals.css";
+
+.text_field {
+  @include field-label;
+
+  &_control {
+    @apply relative block;
+  }
+
+  &_leading {
+    @apply pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-input text-muted;
+  }
+
+  &_input {
+    @include field-control;
+  }
+
+  &_hint {
+    @apply text-hint text-muted;
+
+    &[data-tone="success"] {
+      @apply text-success;
+    }
+
+    &[data-tone="error"] {
+      @apply text-link;
+    }
+  }
+}
+
+.text_field_control[data-leading="true"] .text_field_input {
+  @apply pl-8;
+}

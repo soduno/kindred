@@ -1,0 +1,16 @@
+@use "../../forms" as *;
+@reference "../../../app/globals.css";
+
+.text_area {
+  @include field-label;
+  @apply text-body;
+
+  &_control {
+    @include field-control;
+    @apply h-auto resize-none py-3;
+  }
+
+  &_hint {
+    @apply self-end text-hint text-muted;
+  }
+}
