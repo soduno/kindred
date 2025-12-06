@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.search_field {
+  @apply relative block;
+
+  &_label {
+    @apply sr-only;
+  }
+
+  &_icon {
+    @apply pointer-events-none absolute top-1/2 left-4 flex -translate-y-1/2 text-muted;
+  }
+
+  &_input {
+    @apply h-11.5 w-full rounded-field border border-transparent bg-surface pr-4 pl-11 text-input text-fg transition;
+
+    &::placeholder {
+      @apply text-muted;
+    }
+
+    &:hover {
+      @apply border-line;
+    }
+
+    &:focus-visible {
+      @apply border-brand outline-2 outline-offset-1 outline-brand;
+    }
+  }
+}

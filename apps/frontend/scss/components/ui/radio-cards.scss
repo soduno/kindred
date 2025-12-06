@@ -1,0 +1,50 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.radio_cards {
+  @apply m-0 flex flex-col gap-2 border-0 p-0;
+
+  &_legend {
+    @apply mb-2 p-0 text-eyebrow text-muted uppercase;
+  }
+
+  &_option {
+    @apply flex w-full cursor-pointer items-center gap-3 rounded-field border border-line-subtle bg-surface px-3 py-2.5 text-fg;
+
+    @include hover {
+      @apply border-line;
+    }
+
+    &:has(:checked) {
+      @apply border-brand bg-canvas;
+    }
+
+    &:has(:focus-visible) {
+      @apply outline-2 outline-offset-2 outline-fg;
+    }
+  }
+
+  &_input {
+    @apply m-0 size-4.5 shrink-0 cursor-pointer appearance-none rounded-full border-2 border-line transition;
+
+    &:checked {
+      @apply border-6 border-brand;
+    }
+
+    &:focus-visible {
+      @apply outline-none;
+    }
+  }
+
+  &_text {
+    @apply flex flex-col;
+  }
+
+  &_label {
+    @apply text-action;
+  }
+
+  &_hint {
+    @apply text-hint text-muted;
+  }
+}
