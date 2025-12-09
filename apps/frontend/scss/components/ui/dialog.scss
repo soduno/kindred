@@ -1,0 +1,21 @@
+@reference "../../../app/globals.css";
+
+.dialog {
+  @apply m-auto w-full max-w-panel rounded-card border border-line bg-surface p-0 text-fg shadow-popover;
+
+  &::backdrop {
+    @apply bg-void/70;
+  }
+
+  &_head {
+    @apply flex items-center justify-between border-b border-line-subtle px-5 py-3.5;
+  }
+
+  &_title {
+    @apply m-0 text-thread;
+  }
+
+  &_body {
+    @apply flex flex-col gap-4 p-5;
+  }
+}

@@ -1,0 +1,109 @@
+@reference "../../../app/globals.css";
+
+.avatar {
+  @apply relative flex size-11 shrink-0 items-center justify-center rounded-full bg-avatar-slate text-name text-fg;
+
+  &[data-size="tiny"] {
+    @apply size-6 border-2 border-surface text-badge;
+  }
+
+  &[data-size="mini"] {
+    @apply size-8 text-count;
+  }
+
+  &[data-size="xs"] {
+    @apply size-9 text-count;
+  }
+
+  &[data-size="sm"] {
+    @apply size-10.5;
+  }
+
+  &[data-size="lg"] {
+    @apply size-12;
+  }
+
+  &[data-size="group"] {
+    @apply size-group-chip;
+  }
+
+  &[data-size="xl"] {
+    @apply size-14;
+  }
+
+  &[data-size="profile"] {
+    @apply size-22 text-page;
+  }
+
+  &[data-size="cover"] {
+    @apply size-28 text-avatar-cover text-on-brand;
+  }
+
+  &[data-shape="square"] {
+    @apply rounded-control;
+  }
+
+  &[data-shape="square"][data-size="group"] {
+    @apply rounded-field;
+  }
+
+  &[data-shape="square"][data-size="cover"] {
+    @apply rounded-cover border-5 border-canvas;
+  }
+
+  &[data-tone="rose"] {
+    @apply bg-avatar-rose;
+  }
+
+  &[data-tone="plum"] {
+    @apply bg-avatar-plum;
+  }
+
+  &[data-tone="sand"] {
+    @apply bg-avatar-sand;
+  }
+
+  &[data-tone="brand"] {
+    @apply bg-brand text-on-brand;
+  }
+
+  &[data-tone="brand-deep"] {
+    @apply bg-brand-deep text-on-brand;
+  }
+
+  &[data-tone="brand-pale"] {
+    @apply bg-brand-pale text-on-brand;
+  }
+
+  &[data-tone="wine"] {
+    @apply bg-group-wine text-on-brand;
+  }
+
+  &[data-tone="steel"] {
+    @apply bg-group-steel text-on-brand;
+  }
+
+  &[data-tone="field"] {
+    @apply bg-field text-brand-pale;
+  }
+
+  &[data-ring="brand"] {
+    @apply shadow-ring-brand;
+  }
+
+  &[data-ring="quiet"] {
+    @apply shadow-ring-quiet;
+  }
+
+  &[data-ring="cover"] {
+    @apply shadow-ring-cover;
+  }
+
+  &_online {
+    @apply absolute right-0 bottom-0 size-3 rounded-full border-3 border-canvas bg-success;
+  }
+
+  &[data-size="profile"] &_online {
+    @apply right-0.5 bottom-0.5 size-3.5;
+  }
+}
