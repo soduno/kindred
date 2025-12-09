@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+.skeleton_list {
+  @apply flex flex-col gap-2;
+
+  &[data-shape="card"] {
+    @apply gap-5;
+  }
+
+  &_item {
+    @apply flex animate-pulse items-center gap-3.5 rounded-card p-3;
+  }
+
+  &[data-shape="card"] &_item {
+    @apply h-40 items-start bg-surface px-7 py-6;
+  }
+
+  &_avatar {
+    @apply size-11.5 shrink-0 rounded-full bg-raised;
+  }
+
+  &_lines {
+    @apply flex flex-1 flex-col gap-2 pt-1;
+  }
+
+  &_line {
+    @apply h-3 w-3/5 rounded-full bg-raised;
+
+    &[data-short="true"] {
+      @apply w-2/5 bg-field;
+    }
+  }
+}

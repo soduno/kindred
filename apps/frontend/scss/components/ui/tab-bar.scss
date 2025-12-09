@@ -1,0 +1,26 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.tab_bar {
+  @apply flex gap-7 border-b border-line-subtle;
+
+  &[data-inset="true"] {
+    @apply gap-6 border-t border-b-0 px-6;
+  }
+
+  &_tab {
+    @apply -mb-px h-11 cursor-pointer border-0 border-b-2 border-transparent bg-transparent p-0 text-nav text-muted;
+
+    @include hover {
+      @apply text-fg;
+    }
+
+    &[aria-selected="true"] {
+      @apply border-brand text-fg;
+    }
+  }
+
+  &_badge {
+    @apply ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-count text-on-brand;
+  }
+}
