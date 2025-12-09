@@ -1,0 +1,20 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.filter_chips {
+  @apply flex flex-wrap gap-2;
+
+  &_chip {
+    @apply h-control cursor-pointer rounded-full border border-line bg-surface px-4 text-label text-body;
+
+    @include hover {
+      @apply border-muted text-fg;
+    }
+
+    @include press;
+
+    &[aria-selected="true"] {
+      @apply border-transparent bg-brand text-on-brand;
+    }
+  }
+}

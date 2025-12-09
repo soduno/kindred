@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.person_link {
+  @apply text-inherit no-underline transition;
+
+  &:hover {
+    @apply text-brand-mist;
+  }
+}

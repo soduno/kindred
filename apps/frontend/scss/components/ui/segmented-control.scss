@@ -1,0 +1,22 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.segmented_control {
+  @apply m-0 flex min-w-0 gap-1 rounded-control border border-line-subtle bg-surface p-0.75;
+
+  &_legend {
+    @apply sr-only;
+  }
+
+  &_segment {
+    @apply h-7.5 cursor-pointer rounded-control border-0 bg-transparent px-3 text-count text-body;
+
+    @include hover {
+      @apply text-fg;
+    }
+
+    &[aria-pressed="true"] {
+      @apply bg-brand text-on-brand;
+    }
+  }
+}
