@@ -1,0 +1,13 @@
+@reference "../../../app/globals.css";
+
+.auth_form_header {
+  @apply flex flex-col gap-1.5;
+
+  &_title {
+    @apply m-0 text-title;
+  }
+
+  &_text {
+    @apply m-0 text-lead text-muted;
+  }
+}
