@@ -1,0 +1,40 @@
+@reference "../../../app/globals.css";
+
+.auth_hero {
+  @apply relative flex min-h-auth-hero-min flex-col justify-between overflow-hidden rounded-panel px-10 py-9 text-on-brand;
+  flex: 1 1 var(--container-auth-hero);
+  background: linear-gradient(165deg, var(--color-brand-deep) 0%, var(--color-brand) 50%, var(--color-brand-pale) 100%);
+
+  &_ridges {
+    @apply absolute inset-x-0 bottom-0 w-full;
+    height: 55%;
+  }
+
+  &_ridge_far {
+    @apply fill-brand-mist/25;
+  }
+
+  &_ridge_mid {
+    @apply fill-brand/55;
+  }
+
+  &_ridge_near {
+    @apply fill-brand-deep/85;
+  }
+
+  &_top {
+    @apply relative flex items-center justify-between;
+  }
+
+  &_badge {
+    @apply rounded-field bg-scrim/35 px-3 py-1.5 text-label;
+  }
+
+  &_headline {
+    @apply relative m-0 max-w-hero-copy text-display;
+  }
+
+  &_tagline {
+    @apply relative m-0 text-lead;
+  }
+}

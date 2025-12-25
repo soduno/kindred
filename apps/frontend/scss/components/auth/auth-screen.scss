@@ -1,0 +1,10 @@
+@reference "../../../app/globals.css";
+
+.auth_screen {
+  @apply flex min-h-screen flex-wrap gap-5 bg-canvas p-5;
+
+  &_panel {
+    @apply flex items-center justify-center px-5 py-10;
+    flex: 1 1 var(--container-auth-wide);
+  }
+}
