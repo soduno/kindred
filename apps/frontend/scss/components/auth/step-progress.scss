@@ -1,0 +1,21 @@
+@reference "../../../app/globals.css";
+
+.step_progress {
+  @apply flex flex-col gap-2;
+
+  &_label {
+    @apply m-0 text-eyebrow text-muted uppercase;
+  }
+
+  &_dots {
+    @apply flex gap-1.5;
+  }
+
+  &_dot {
+    @apply h-1 flex-1 rounded-full bg-line-subtle transition;
+
+    &[data-done="true"] {
+      @apply bg-brand;
+    }
+  }
+}

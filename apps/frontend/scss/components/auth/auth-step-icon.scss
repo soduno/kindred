@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.auth_step_icon {
+  @apply flex size-tile items-center justify-center rounded-tile bg-brand/16 text-brand-pale;
+
+  &[data-tone="success"] {
+    @apply bg-success/14 text-success;
+  }
+}
