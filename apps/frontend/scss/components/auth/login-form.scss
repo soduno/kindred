@@ -1,0 +1,13 @@
+@reference "../../../app/globals.css";
+
+.login_form {
+  @apply flex w-full max-w-auth-form flex-col gap-4.5;
+
+  &_options {
+    @apply flex items-center justify-between gap-3 text-note;
+  }
+
+  &_activate {
+    @apply m-0 -mt-2 text-note;
+  }
+}
