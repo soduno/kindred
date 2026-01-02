@@ -1,0 +1,17 @@
+@reference "../../../app/globals.css";
+
+.register_form {
+  @apply flex w-full max-w-auth-wide flex-col gap-4;
+
+  &_names {
+    @apply flex flex-wrap gap-3;
+
+    & > * {
+      @apply min-w-0 flex-1;
+    }
+  }
+
+  &_note {
+    @apply m-0 text-note text-muted;
+  }
+}
