@@ -1,0 +1,17 @@
+@reference "../../../app/globals.css";
+
+.activation_email_sent {
+  @apply flex flex-col gap-4.5;
+
+  &_email {
+    @apply font-semibold text-fg;
+  }
+
+  &_steps {
+    @apply m-0 flex list-decimal flex-col gap-1.5 rounded-field border border-line-subtle bg-field py-3.5 pr-4 pl-8 text-sm text-body;
+  }
+
+  &_resend {
+    @apply flex flex-wrap items-center justify-between gap-2 text-note text-muted;
+  }
+}
