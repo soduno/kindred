@@ -1,0 +1,5 @@
+@reference "../../../app/globals.css";
+
+.activate_account_flow {
+  @apply flex w-full max-w-auth-step flex-col gap-4.5;
+}
