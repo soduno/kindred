@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.forgot_email_step {
+  @apply flex flex-col gap-4.5;
+
+  &_back {
+    @apply m-0 self-center text-lead;
+  }
+}
