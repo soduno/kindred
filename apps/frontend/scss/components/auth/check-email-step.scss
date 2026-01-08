@@ -1,0 +1,17 @@
+@reference "../../../app/globals.css";
+
+.check_email_step {
+  @apply flex flex-col gap-4.5;
+
+  &_email {
+    @apply font-semibold text-fg;
+  }
+
+  &_resend {
+    @apply flex flex-wrap items-center justify-between gap-2 text-note text-muted;
+  }
+
+  &_change {
+    @apply flex justify-center;
+  }
+}
