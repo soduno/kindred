@@ -1,0 +1,5 @@
+@reference "../../../app/globals.css";
+
+.logout_screen {
+  @apply flex w-full max-w-auth-step flex-col gap-4.5;
+}
