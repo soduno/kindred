@@ -1,0 +1,13 @@
+@reference "../../../app/globals.css";
+
+.app_shell {
+  @apply flex min-h-screen bg-canvas text-fg;
+
+  &_rail {
+    @apply w-sidebar shrink-0 self-stretch border-r border-divider;
+  }
+
+  &_main {
+    @apply mx-auto flex w-full max-w-page min-w-0 flex-1;
+  }
+}
