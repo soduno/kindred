@@ -1,0 +1,26 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.sidebar_nav {
+  @apply flex flex-col gap-0.5;
+
+  &_link {
+    @apply flex h-nav-item items-center gap-3.5 rounded-control px-3.5 text-nav text-body no-underline;
+
+    @include hover {
+      @apply bg-hover text-fg;
+    }
+
+    &[aria-current="page"] {
+      @apply bg-brand/14 text-brand-mist;
+    }
+  }
+
+  &_label {
+    @apply flex-1;
+  }
+
+  &_badge {
+    @apply text-count text-brand-pale;
+  }
+}

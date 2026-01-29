@@ -1,0 +1,42 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.sidebar {
+  @apply sticky top-0 flex h-screen flex-col overflow-y-auto px-6 py-8;
+
+  &_top {
+    @apply flex items-center gap-2.5;
+  }
+
+  &_logo {
+    @apply flex size-8.5 items-center justify-center rounded-control bg-brand text-on-brand;
+  }
+
+  &_name {
+    @apply flex-1 text-logo;
+  }
+
+  &_bell {
+    @apply relative flex size-10 items-center justify-center rounded-control text-body;
+
+    @include hover {
+      @apply bg-hover text-fg;
+    }
+
+    &[aria-current="page"] {
+      @apply bg-brand/14 text-brand-mist;
+    }
+
+    &_count {
+      @apply absolute top-1 right-0.75 flex h-4.5 min-w-4.5 items-center justify-center rounded-full border-2 border-canvas bg-brand px-1.25 text-badge text-on-brand;
+    }
+  }
+
+  &_body {
+    @apply my-auto flex flex-col gap-8;
+  }
+
+  &_actions {
+    @apply flex flex-col gap-3;
+  }
+}
