@@ -1,0 +1,41 @@
+@reference "../../../app/globals.css";
+
+.post_card {
+  @apply flex flex-col gap-4 rounded-card bg-surface px-7 pt-6 pb-4;
+
+  &_head {
+    @apply flex items-center gap-3.5;
+  }
+
+  &_byline {
+    @apply min-w-0 flex-1;
+  }
+
+  &_name {
+    @apply m-0 text-name;
+  }
+
+  &_meta {
+    @apply m-0 mt-px text-lead text-muted;
+  }
+
+  &_body {
+    @apply m-0 text-post text-copy;
+  }
+
+  &_actions {
+    @apply flex flex-wrap items-center gap-2 pt-1;
+  }
+
+  &_comments {
+    @apply ml-auto flex h-control items-center gap-2 rounded-control px-3.5 text-action text-body no-underline transition;
+
+    &:hover {
+      @apply bg-brand/12 text-brand-mist;
+    }
+  }
+
+  &_comments_label {
+    @apply sr-only;
+  }
+}
