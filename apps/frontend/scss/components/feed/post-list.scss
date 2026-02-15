@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.post_list {
+  @apply flex flex-col gap-7;
+
+  &_empty {
+    @apply m-0 rounded-card bg-surface px-7 py-10 text-center text-lead text-muted;
+  }
+}
