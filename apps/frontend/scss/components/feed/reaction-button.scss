@@ -1,0 +1,16 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.reaction_button {
+  @apply flex h-control cursor-pointer items-center gap-2 rounded-control border-0 bg-transparent px-3.5 text-action text-body;
+
+  @include hover {
+    @apply bg-brand/12 text-brand-mist;
+  }
+
+  @include press;
+
+  &[aria-pressed="true"] {
+    @apply bg-brand/14 text-brand-mist;
+  }
+}

@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.reaction_bar {
+  @apply relative flex flex-wrap items-center gap-2;
+
+  /* The padding bridges the gap to the box, so the pointer can travel up without it closing. */
+  &_more {
+    @apply pointer-events-none absolute bottom-full left-0 z-10 pb-1.5;
+  }
+
+  /* Folds out from the corner nearest the row. */
+  &_box {
+    @apply m-0 flex min-w-0 origin-bottom-left scale-75 gap-0.5 rounded-popover border border-line bg-surface p-1 opacity-0 shadow-popover transition;
+
+    & .reaction_button {
+      @apply px-2.5;
+    }
+  }
+
+  &:hover &_more,
+  &:focus-within &_more {
+    @apply pointer-events-auto;
+  }
+
+  &:hover &_box,
+  &:focus-within &_box {
+    @apply scale-100 opacity-100;
+  }
+}
