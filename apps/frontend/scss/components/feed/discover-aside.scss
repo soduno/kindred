@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.discover_aside {
+  @apply flex w-aside shrink-0 flex-col gap-8 py-10 pr-8;
+
+  @variant max-lg {
+    @apply hidden;
+  }
+}
