@@ -1,0 +1,25 @@
+@reference "../../../app/globals.css";
+
+.discover_page {
+  @apply flex min-w-0 flex-1;
+
+  &_main {
+    @apply min-w-0 flex-1 px-12 pt-10 pb-16;
+  }
+
+  &_column {
+    @apply mx-auto flex max-w-feed flex-col gap-7;
+  }
+
+  &_header {
+    @apply flex flex-col gap-1.5;
+  }
+
+  &_title {
+    @apply m-0 text-page;
+  }
+
+  &_subtitle {
+    @apply m-0 text-input text-muted;
+  }
+}
