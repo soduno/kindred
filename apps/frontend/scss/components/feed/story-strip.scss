@@ -1,0 +1,26 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.story_strip {
+  @apply flex flex-col gap-4;
+
+  &_head {
+    @apply flex items-baseline justify-between text-lead;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_list {
+    @apply m-0 flex list-none gap-3.5 p-0;
+  }
+
+  &_item {
+    @apply flex flex-col items-center gap-2 text-hint text-body no-underline;
+
+    @include hover {
+      @apply -translate-y-0.5 text-fg;
+    }
+  }
+}
