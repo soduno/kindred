@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.post_reply_item {
+  @apply flex gap-3 rounded-tile border border-line-subtle bg-surface px-4 py-3.5;
+
+  &[data-reply="true"] {
+    @apply ml-12;
+  }
+
+  &_main {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+  }
+
+  &_line {
+    @apply m-0 text-note;
+  }
+
+  &_time {
+    @apply text-muted;
+  }
+
+  &_body {
+    @apply m-0 text-input text-fg;
+  }
+
+  &_reaction {
+    @apply m-0 text-count text-muted;
+  }
+}
