@@ -1,0 +1,5 @@
+@reference "../../../app/globals.css";
+
+.profile_edit_form {
+  @apply flex flex-col gap-4;
+}
