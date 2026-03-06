@@ -1,0 +1,13 @@
+@reference "../../../app/globals.css";
+
+.profile_page {
+  @apply flex min-w-0 flex-1 flex-col gap-5 px-10 pt-5 pb-12;
+
+  &_card {
+    @apply overflow-hidden rounded-section border border-line-subtle;
+  }
+
+  &_body {
+    @apply flex flex-wrap items-start gap-5;
+  }
+}
