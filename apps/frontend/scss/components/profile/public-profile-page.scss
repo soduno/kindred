@@ -1,0 +1,83 @@
+@reference "../../../app/globals.css";
+
+.public_profile_page {
+  @apply flex min-w-0 flex-1 flex-col gap-5 px-10 pt-5 pb-12;
+
+  &_card {
+    @apply overflow-hidden rounded-section border border-line-subtle;
+  }
+
+  &_cover {
+    @apply h-cover;
+    background: linear-gradient(
+      165deg,
+      var(--color-brand-deep) 0%,
+      var(--color-brand) 50%,
+      var(--color-brand-pale) 100%
+    );
+  }
+
+  &_identity {
+    @apply flex flex-wrap items-start justify-between gap-4 px-6 pb-4.5;
+  }
+
+  &_who {
+    @apply flex items-start gap-4.5;
+  }
+
+  &_avatar {
+    @apply -mt-14 shrink-0;
+  }
+
+  &_names {
+    @apply pt-4;
+  }
+
+  &_name {
+    @apply m-0 text-profile;
+  }
+
+  &_meta {
+    @apply m-0 text-lead text-muted;
+  }
+
+  &_mutual {
+    @apply m-0 mt-1 text-note text-brand-pale;
+  }
+
+  &_actions {
+    @apply flex gap-2 pt-4.5;
+  }
+
+  &_about {
+    @apply flex flex-col gap-3 px-6 pb-5;
+  }
+
+  &_bio {
+    @apply m-0 max-w-bio text-lead text-copy;
+  }
+
+  &_stats {
+    @apply m-0 flex flex-wrap gap-6 text-lead text-muted;
+  }
+
+  &_count {
+    @apply text-fg;
+  }
+
+  &_posts {
+    @apply flex max-w-post flex-col gap-4;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_empty {
+    @apply m-0 rounded-card border border-line-subtle px-6 py-10 text-center text-lead text-muted;
+  }
+
+  &_missing {
+    @apply m-0 flex-1 px-10 py-20 text-center text-lead text-muted;
+  }
+}
