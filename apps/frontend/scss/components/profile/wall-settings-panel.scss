@@ -1,0 +1,18 @@
+@reference "../../../app/globals.css";
+
+.wall_settings_panel {
+  @apply flex max-w-panel flex-col gap-4 rounded-card border border-line-subtle p-5;
+  flex: 1 1 var(--container-panel-min);
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_intro {
+    @apply m-0 mt-1 text-note text-muted;
+  }
+
+  &_switches {
+    @apply flex flex-col;
+  }
+}
