@@ -1,0 +1,41 @@
+@reference "../../../app/globals.css";
+
+.pending_wall_posts {
+  @apply flex flex-col gap-3 rounded-card border border-line bg-field p-4;
+
+  &_head {
+    @apply flex items-center justify-between;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_count {
+    @apply flex h-6 items-center rounded-full bg-brand px-2.5 text-count text-on-brand;
+  }
+
+  &_item {
+    @apply flex items-start gap-3 rounded-field border border-line-subtle bg-surface p-3;
+  }
+
+  &_text {
+    @apply min-w-0 flex-1;
+  }
+
+  &_line {
+    @apply m-0 text-note;
+  }
+
+  &_meta {
+    @apply text-muted;
+  }
+
+  &_body {
+    @apply m-0 mt-1 text-lead;
+  }
+
+  &_actions {
+    @apply flex shrink-0 gap-1.5;
+  }
+}

@@ -1,0 +1,18 @@
+@reference "../../../app/globals.css";
+
+.wall_feed {
+  @apply flex min-w-0 flex-col gap-4;
+  flex: 999 1 var(--container-wall);
+
+  &_audience {
+    @apply m-0 flex items-center gap-2.5 rounded-tile bg-canvas px-4 py-3 text-note text-body;
+  }
+
+  &_audience_value {
+    @apply text-fg;
+  }
+
+  &_empty {
+    @apply m-0 rounded-card border border-line-subtle px-6 py-10 text-center text-lead text-muted;
+  }
+}
