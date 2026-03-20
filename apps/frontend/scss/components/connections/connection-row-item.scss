@@ -1,0 +1,25 @@
+@reference "../../../app/globals.css";
+
+.connection_row_item {
+  @apply flex items-center gap-3 border-b border-line-subtle px-4.5 py-3.5;
+
+  &:last-child {
+    @apply border-b-0;
+  }
+
+  &_text {
+    @apply min-w-0 flex-1;
+  }
+
+  &_name {
+    @apply m-0 text-nav;
+  }
+
+  &_meta {
+    @apply m-0 text-note text-muted;
+  }
+
+  &_actions {
+    @apply flex gap-2;
+  }
+}

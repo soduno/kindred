@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.connections_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-people flex-col gap-4;
+  }
+
+  &_title {
+    @apply m-0 text-profile;
+  }
+
+  &_intro {
+    @apply m-0 mt-1 text-lead text-muted;
+  }
+
+  &_note {
+    @apply m-0 rounded-field border border-brand/35 bg-brand/10 px-3.5 py-3 text-note text-body;
+  }
+
+  &_list {
+    @apply m-0 list-none overflow-hidden rounded-card bg-surface p-0;
+  }
+
+  &_empty {
+    @apply m-0 rounded-card bg-surface p-8 text-center text-lead text-muted;
+  }
+}
