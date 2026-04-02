@@ -1,0 +1,41 @@
+@reference "../../../app/globals.css";
+
+.chat_pane {
+  @apply flex min-w-0 flex-1 flex-col;
+
+  &_head {
+    @apply flex h-chat-header shrink-0 items-center gap-3.5 border-b border-divider px-8;
+  }
+
+  &_who {
+    @apply flex-1;
+  }
+
+  &_name {
+    @apply m-0 text-name;
+  }
+
+  &_status {
+    @apply m-0 text-note text-muted;
+
+    &[data-online="true"] {
+      @apply text-success;
+    }
+  }
+
+  &_messages {
+    @apply flex flex-1 flex-col gap-2.5 overflow-y-auto px-12 py-8;
+  }
+
+  &_day {
+    @apply m-0 mb-3 self-center rounded-control bg-surface px-3 py-1 text-hint text-muted;
+  }
+
+  &_empty {
+    @apply m-auto text-lead text-muted;
+  }
+
+  &_composer {
+    @apply flex shrink-0 items-center gap-3 px-8 pt-5 pb-7;
+  }
+}
