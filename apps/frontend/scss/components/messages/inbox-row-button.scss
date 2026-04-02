@@ -1,0 +1,42 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.inbox_row_button {
+  @apply flex w-full cursor-pointer items-center gap-3.5 rounded-tile border-0 bg-transparent p-3 text-left;
+
+  @include hover {
+    @apply bg-field;
+  }
+
+  &[aria-current="true"] {
+    @apply bg-surface;
+  }
+
+  &_text {
+    @apply flex min-w-0 flex-1 flex-col gap-0.75;
+  }
+
+  &_top {
+    @apply flex justify-between gap-2;
+  }
+
+  &_name {
+    @apply text-nav text-fg;
+  }
+
+  &_time {
+    @apply text-hint text-muted;
+  }
+
+  &_preview {
+    @apply truncate text-lead text-muted;
+  }
+
+  &[data-unread="true"] &_preview {
+    @apply font-semibold text-fg;
+  }
+
+  &_dot {
+    @apply size-2.5 shrink-0 rounded-full bg-brand;
+  }
+}
