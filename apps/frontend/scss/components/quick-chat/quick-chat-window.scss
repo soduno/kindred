@@ -1,0 +1,58 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.quick_chat_window {
+  @apply pointer-events-auto flex w-dock-window flex-col overflow-hidden rounded-t-tile border border-b-0 border-line bg-surface shadow-dock;
+
+  &_head {
+    @apply flex h-13 items-center gap-1 border-b border-line-subtle pr-2 pl-3;
+  }
+
+  &[data-expanded="false"] &_head {
+    @apply border-b-0 bg-field;
+  }
+
+  &_who {
+    @apply flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2.5 border-0 bg-transparent p-0 text-left text-fg;
+  }
+
+  &_names {
+    @apply flex min-w-0 flex-col;
+  }
+
+  &_name {
+    @apply truncate text-action;
+  }
+
+  &_status {
+    @apply text-badge text-muted;
+  }
+
+  &_icon {
+    @apply flex size-control items-center justify-center rounded-control text-body;
+
+    @include hover {
+      @apply bg-brand/12 text-fg;
+    }
+  }
+
+  &_messages {
+    @apply flex h-dock-body flex-col gap-1.5 overflow-y-auto bg-canvas p-3;
+  }
+
+  &_day {
+    @apply m-0 self-center pb-1.5 text-badge text-muted;
+  }
+
+  &_bubble {
+    @apply m-0 max-w-4/5 self-start rounded-tile rounded-bl-sm bg-field px-3 py-2 text-note text-fg;
+
+    &[data-from="me"] {
+      @apply self-end rounded-tile rounded-br-sm bg-brand text-on-brand;
+    }
+  }
+
+  &_form {
+    @apply flex items-center gap-2 border-t border-line-subtle p-2.5;
+  }
+}
