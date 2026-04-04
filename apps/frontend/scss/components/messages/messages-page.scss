@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.messages_page {
+  @apply flex h-screen min-w-0 flex-1;
+
+  &_empty {
+    @apply m-0 flex flex-1 items-center justify-center text-lead text-muted;
+  }
+}

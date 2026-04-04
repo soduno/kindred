@@ -1,0 +1,43 @@
+@reference "../../../app/globals.css";
+
+.message_bubble {
+  @apply flex max-w-2/3 flex-col items-start gap-1 self-start;
+
+  &_text {
+    @apply m-0 rounded-bubble rounded-bl-md bg-surface px-4 py-3 text-bubble text-copy;
+  }
+
+  &_time {
+    @apply px-1.5 text-badge text-dim;
+  }
+
+  &_reactions {
+    @apply m-0 -mt-2.5 flex list-none gap-1 p-0 px-2;
+  }
+
+  &_reaction {
+    @apply flex items-center gap-1 rounded-full border border-line-subtle bg-field px-2 py-0.5 text-badge text-body;
+
+    &[data-mine="true"] {
+      @apply border-brand/40 text-brand-mist;
+    }
+  }
+
+  /* Shown when the bubble is pointed at or a reaction button has keyboard focus. */
+  &_actions {
+    @apply flex gap-1 opacity-0 transition;
+  }
+
+  &:hover &_actions,
+  &:focus-within &_actions {
+    @apply opacity-100;
+  }
+
+  &[data-from="me"] {
+    @apply items-end self-end;
+  }
+
+  &[data-from="me"] &_text {
+    @apply rounded-bl-bubble rounded-br-md bg-brand text-on-brand;
+  }
+}
