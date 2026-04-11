@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+.notifications_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-list flex-col gap-4.5;
+  }
+
+  &_header {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  &_heading {
+    @apply flex items-center gap-3;
+  }
+
+  &_title {
+    @apply m-0 text-page;
+  }
+
+  &_badge {
+    @apply flex h-6.5 items-center rounded-full bg-brand px-2.5 text-count text-on-brand;
+  }
+
+  &_list {
+    @apply m-0 list-none overflow-hidden rounded-card border border-line-subtle p-0;
+  }
+
+  &_empty {
+    @apply m-0 rounded-card border border-line-subtle px-6 py-10 text-center text-lead text-muted;
+  }
+}

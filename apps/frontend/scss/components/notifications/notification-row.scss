@@ -1,0 +1,63 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.notification_row {
+  @apply flex items-start gap-3.5 border-b border-line-subtle bg-surface px-5 py-4;
+
+  &:last-child {
+    @apply border-b-0;
+  }
+
+  &[data-unread="true"] {
+    @apply bg-field;
+  }
+
+  &[data-fresh="true"] {
+    @apply animate-flash;
+  }
+
+  @include hover {
+    @apply bg-field;
+  }
+
+  &_avatar {
+    @apply relative shrink-0;
+  }
+
+  &_kind {
+    @apply absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full border-2 border-canvas bg-brand text-on-brand;
+
+    &[data-kind="reaction"],
+    &[data-kind="follow"] {
+      @apply bg-brand-deep;
+    }
+  }
+
+  &_text {
+    @apply flex min-w-0 flex-1 flex-col gap-1 text-fg no-underline;
+
+    &:hover .notification_row_line {
+      @apply text-brand-mist;
+    }
+  }
+
+  &_line {
+    @apply text-lead text-fg transition;
+  }
+
+  &_quote {
+    @apply truncate text-note text-muted;
+  }
+
+  &_time {
+    @apply text-hint text-muted;
+  }
+
+  &_dot {
+    @apply size-2.5 shrink-0 self-center rounded-full bg-brand;
+  }
+
+  & > .compact_button {
+    @apply self-center;
+  }
+}
