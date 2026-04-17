@@ -1,0 +1,54 @@
+@reference "../../../app/globals.css";
+
+.create_story_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-create flex-col gap-4.5;
+  }
+
+  &_top {
+    @apply flex items-center gap-3;
+  }
+
+  &_title {
+    @apply m-0 text-profile;
+  }
+
+  &_intro {
+    @apply m-0 mt-0.5 text-lead text-muted;
+  }
+
+  &_body {
+    @apply flex flex-wrap items-start gap-7;
+  }
+
+  &_side {
+    @apply flex min-w-0 flex-col gap-4;
+    flex: 1 1 var(--container-auth-form);
+  }
+
+  &_done {
+    @apply flex flex-col items-start gap-3 rounded-card border border-brand bg-surface p-6;
+  }
+
+  &_done_icon {
+    @apply flex size-12 items-center justify-center rounded-full bg-brand/16 text-brand-pale;
+  }
+
+  &_done_title {
+    @apply m-0 text-listing;
+  }
+
+  &_done_text {
+    @apply m-0 text-lead text-body;
+  }
+
+  &_done_actions {
+    @apply flex w-full items-center gap-2.5;
+
+    & > .primary_link {
+      @apply w-auto px-6;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.create_story_form {
+  @apply flex flex-col gap-4.5 rounded-card bg-surface p-5;
+
+  &_group {
+    @apply flex flex-col gap-2;
+  }
+
+  &_audience {
+    @apply border-t border-line-subtle pt-4;
+  }
+
+  &_label {
+    @apply text-label text-body;
+  }
+
+  &_hint {
+    @apply text-hint text-muted;
+  }
+
+  &_stickers {
+    @apply flex flex-wrap gap-2;
+  }
+
+  &_actions {
+    @apply flex items-center justify-end gap-4;
+  }
+}
