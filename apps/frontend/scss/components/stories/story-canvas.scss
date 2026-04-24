@@ -1,0 +1,103 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.story_canvas {
+  @apply relative flex h-full flex-col items-center justify-center gap-4 px-7 pt-24 pb-36 text-center text-on-brand;
+
+  &[data-size="preview"] {
+    @apply px-6 pt-16 pb-16;
+  }
+
+  &[data-background="brand"] {
+    @apply bg-brand;
+  }
+
+  &[data-background="brand-deep"] {
+    @apply bg-brand-deep;
+  }
+
+  &[data-background="field"] {
+    @apply bg-field;
+  }
+
+  &[data-background="surface"] {
+    @apply bg-surface text-brand-pale;
+  }
+
+  &[data-background="panel"] {
+    @apply bg-panel;
+  }
+
+  &[data-background="canvas"] {
+    @apply bg-canvas;
+  }
+
+  &[data-background="light"] {
+    @apply bg-fg text-canvas;
+  }
+
+  &_image {
+    @apply absolute inset-0 size-full object-cover;
+  }
+
+  &_text {
+    @apply relative m-0 text-story;
+  }
+
+  &[data-font="classic"] &_text {
+    @apply font-serif font-normal italic;
+  }
+
+  &[data-font="mono"] &_text {
+    @apply font-mono font-semibold;
+  }
+
+  &[data-kind="photo"] &_text {
+    @apply rounded-control bg-canvas/75 px-3.5 py-2 text-cta text-on-brand;
+  }
+
+  &[data-size="preview"] &_text {
+    @apply text-listing;
+  }
+
+  &_photo {
+    @apply text-on-brand/55;
+
+    .icon {
+      @apply size-28;
+      stroke-width: 1;
+    }
+  }
+
+  &[data-size="preview"] &_photo .icon {
+    @apply size-20;
+  }
+
+  &_poll {
+    @apply flex w-full flex-col gap-2 rounded-tile bg-on-brand p-2.5;
+  }
+
+  &_option {
+    @apply relative flex h-12 cursor-pointer items-center justify-between overflow-hidden rounded-control border-2 border-fg bg-on-brand px-4 text-cta text-canvas;
+
+    &[aria-pressed="true"] {
+      @apply border-brand;
+    }
+
+    &:disabled {
+      @apply cursor-default;
+    }
+  }
+
+  &_option_fill {
+    @apply absolute inset-y-0 left-0 bg-brand/22 transition;
+  }
+
+  &_option_label {
+    @apply relative;
+  }
+
+  &_sticker {
+    @apply rounded-control bg-on-brand px-3 py-1.5 text-label text-brand-deep;
+  }
+}

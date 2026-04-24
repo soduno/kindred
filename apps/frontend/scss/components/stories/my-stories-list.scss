@@ -1,0 +1,49 @@
+@reference "../../../app/globals.css";
+
+.my_stories_list {
+  @apply flex flex-col gap-3 rounded-card bg-surface p-4.5;
+
+  &_head {
+    @apply flex items-baseline justify-between;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_hint {
+    @apply m-0 text-hint text-muted;
+  }
+
+  &_row {
+    @apply flex items-center gap-3;
+  }
+
+  &_thumb {
+    @apply h-16 w-10 shrink-0 rounded-lg bg-field;
+
+    &[data-background="brand"] {
+      @apply bg-brand;
+    }
+
+    &[data-background="brand-deep"] {
+      @apply bg-brand-deep;
+    }
+
+    &[data-background="canvas"] {
+      @apply bg-canvas;
+    }
+
+    &[data-background="panel"] {
+      @apply bg-panel;
+    }
+
+    &[data-background="light"] {
+      @apply bg-fg;
+    }
+  }
+
+  &_name {
+    @apply m-0 text-action;
+  }
+}
