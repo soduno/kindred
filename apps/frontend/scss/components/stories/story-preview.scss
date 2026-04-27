@@ -1,0 +1,33 @@
+@reference "../../../app/globals.css";
+
+.story_preview {
+  @apply m-0 flex shrink-0 flex-col items-center gap-3;
+
+  &_frame {
+    @apply relative h-preview-height w-preview-width overflow-hidden rounded-banner border border-line-subtle shadow-preview;
+  }
+
+  &_head {
+    @apply absolute inset-x-0 top-0 flex flex-col gap-2.5 p-3;
+  }
+
+  &_bar {
+    @apply h-0.75 rounded-full bg-on-brand/35;
+  }
+
+  &_who {
+    @apply flex items-center gap-2 text-label text-on-brand;
+  }
+
+  &_time {
+    @apply text-hint text-on-brand/70;
+  }
+
+  &_reply {
+    @apply absolute inset-x-3 bottom-3 flex h-10 items-center rounded-full border border-on-brand/35 px-3.5 text-note text-on-brand/70;
+  }
+
+  &_caption {
+    @apply text-hint text-muted;
+  }
+}
