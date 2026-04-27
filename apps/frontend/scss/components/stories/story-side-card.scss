@@ -1,0 +1,38 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.story_side_card {
+  @apply flex h-story-side-height w-story-side-width cursor-pointer flex-col items-center justify-center gap-2.5 rounded-tile border-2 border-line-subtle bg-field text-on-brand opacity-55;
+
+  &[data-background="brand"] {
+    @apply bg-brand;
+  }
+
+  &[data-background="brand-deep"] {
+    @apply bg-brand-deep;
+  }
+
+  &[data-background="surface"] {
+    @apply bg-surface;
+  }
+
+  &[data-background="panel"] {
+    @apply bg-panel;
+  }
+
+  @include hover {
+    @apply border-brand opacity-80;
+  }
+
+  &_name {
+    @apply text-action;
+  }
+
+  &_time {
+    @apply text-hint text-copy;
+  }
+
+  @variant max-xl {
+    @apply hidden;
+  }
+}

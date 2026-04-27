@@ -1,0 +1,116 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.story_viewer {
+  @apply relative flex min-h-screen items-center justify-center bg-void p-6 text-fg;
+
+  &_brand {
+    @apply absolute top-6 left-7 flex items-center gap-1.5;
+  }
+
+  &_section {
+    @apply text-lead text-muted;
+  }
+
+  &_close {
+    @apply absolute top-5 right-7;
+  }
+
+  &_loading {
+    @apply m-0 text-lead text-muted;
+  }
+
+  &_stage {
+    @apply flex items-center gap-7;
+  }
+
+  &_story {
+    @apply relative flex h-story-height w-story-width flex-col overflow-hidden rounded-banner bg-surface shadow-story;
+  }
+
+  &_bars {
+    @apply absolute inset-x-0 top-0 z-10 flex gap-1 px-3 pt-3;
+  }
+
+  &_bar {
+    @apply h-0.75 flex-1 overflow-hidden rounded-full bg-on-brand/28;
+  }
+
+  &_bar_fill {
+    @apply block h-full w-0 bg-brand;
+
+    &[data-state="done"] {
+      @apply w-full;
+    }
+
+    &[data-state="current"] {
+      @apply animate-story-fill;
+    }
+
+    &[data-paused="true"] {
+      animation-play-state: paused;
+    }
+  }
+
+  &_head {
+    @apply absolute inset-x-0 top-5 z-10 flex items-center gap-2.5 px-3.5;
+  }
+
+  &_who {
+    @apply m-0 min-w-0 flex-1 text-action text-on-brand;
+  }
+
+  &_time {
+    @apply text-hint text-copy;
+  }
+
+  &_icon {
+    @apply flex size-8.5 cursor-pointer items-center justify-center rounded-full border-0 bg-canvas/25 text-on-brand;
+
+    @include hover {
+      @apply bg-brand/22;
+    }
+  }
+
+  &_body {
+    @apply absolute inset-0;
+  }
+
+  &_zone {
+    @apply absolute inset-y-0 w-1/3 cursor-pointer border-0 bg-transparent;
+
+    &[data-side="left"] {
+      @apply left-0;
+    }
+
+    &[data-side="right"] {
+      @apply right-0;
+    }
+  }
+
+  &_toast {
+    @apply absolute bottom-36 left-1/2 z-10 m-0 -translate-x-1/2 rounded-field border border-brand bg-canvas/90 px-3.5 py-2 text-label whitespace-nowrap;
+  }
+
+  &_foot {
+    @apply absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 p-3;
+  }
+
+  &_reactions {
+    @apply flex justify-center gap-2;
+  }
+
+  &_reaction {
+    @apply flex size-10.5 cursor-pointer items-center justify-center rounded-full border border-on-brand/25 bg-canvas/30 text-on-brand;
+
+    @include hover {
+      @apply -translate-y-0.5 bg-brand/22;
+    }
+
+    @include press;
+  }
+
+  &_reply {
+    @apply flex items-center gap-2;
+  }
+}
