@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.account_form {
+  @apply flex flex-col gap-4;
+
+  &_actions {
+    @apply flex justify-end;
+  }
+}
