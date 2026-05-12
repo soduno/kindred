@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.delete_account_form {
+  @apply flex flex-col gap-4;
+
+  &_text {
+    @apply m-0 text-lead text-body;
+  }
+}
