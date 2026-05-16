@@ -1,0 +1,39 @@
+@reference "../../../app/globals.css";
+
+.security_settings {
+  &_row {
+    @apply flex flex-wrap items-center justify-between gap-3 pb-3.5;
+  }
+
+  &_label {
+    @apply m-0 text-action;
+  }
+
+  &_hint {
+    @apply m-0 text-note text-muted;
+  }
+
+  &_heading {
+    @apply m-0 border-t border-line-subtle pt-3.5 pb-2 text-action;
+  }
+
+  &_sessions {
+    @apply m-0 flex list-none flex-col gap-2 p-0;
+  }
+
+  &_session {
+    @apply flex items-center gap-3 rounded-field border border-line-subtle bg-field px-3.5 py-3;
+  }
+
+  &_device {
+    @apply flex-1;
+  }
+
+  &_current {
+    @apply text-count text-success;
+  }
+
+  &_danger {
+    @apply mt-3.5 flex flex-wrap gap-2.5 border-t border-line-subtle pt-3.5;
+  }
+}

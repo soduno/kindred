@@ -1,0 +1,17 @@
+@reference "../../../app/globals.css";
+
+.settings_choice {
+  @apply flex flex-wrap items-center gap-4 border-t border-line-subtle py-3.5;
+
+  &_text {
+    flex: 1 1 var(--container-choice-text);
+  }
+
+  &_label {
+    @apply m-0 text-action;
+  }
+
+  &_hint {
+    @apply m-0 mt-0.5 text-note text-muted;
+  }
+}
