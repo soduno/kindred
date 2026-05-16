@@ -1,0 +1,28 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.feed_preferences {
+  &_muted {
+    @apply flex flex-col gap-2 border-t border-line-subtle pt-3.5;
+  }
+
+  &_label {
+    @apply m-0 text-action;
+  }
+
+  &_words {
+    @apply m-0 flex list-none flex-wrap gap-2 p-0;
+  }
+
+  &_word {
+    @apply flex cursor-pointer items-center gap-1.5 rounded-full border-0 bg-brand/16 px-3 py-1.5 text-label text-brand-mist;
+
+    @include hover {
+      @apply bg-brand/24;
+    }
+  }
+
+  &_add {
+    @apply flex items-center gap-2;
+  }
+}

@@ -1,0 +1,19 @@
+@reference "../../../app/globals.css";
+
+.privacy_preferences {
+  &_blocked {
+    @apply m-0 border-t border-line-subtle pt-3.5 text-note text-muted;
+  }
+
+  &_list {
+    @apply m-0 flex list-none flex-col gap-1 p-0 pt-2;
+  }
+
+  &_person {
+    @apply flex items-center gap-2.5;
+  }
+
+  &_name {
+    @apply flex-1 text-action;
+  }
+}
