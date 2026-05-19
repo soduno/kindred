@@ -1,0 +1,19 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.settings_nav {
+  @apply flex min-w-50 flex-col gap-0.5 rounded-card bg-surface p-2;
+  flex: 0 1 var(--spacing-settings-nav);
+
+  &_item {
+    @apply flex h-10.5 cursor-pointer items-center gap-2.5 rounded-control border-0 bg-transparent px-3 text-left text-action text-body;
+
+    @include hover {
+      @apply bg-brand/12 text-fg;
+    }
+
+    &[aria-current="page"] {
+      @apply bg-brand/16 text-brand-pale;
+    }
+  }
+}

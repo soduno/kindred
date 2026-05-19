@@ -1,0 +1,22 @@
+@reference "../../../app/globals.css";
+
+.settings_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-settings flex-col gap-4.5;
+  }
+
+  &_title {
+    @apply m-0 text-profile;
+  }
+
+  &_body {
+    @apply flex flex-wrap items-start gap-6;
+  }
+
+  &_content {
+    @apply flex min-w-0 flex-col gap-4;
+    flex: 1 1 var(--container-wall);
+  }
+}
