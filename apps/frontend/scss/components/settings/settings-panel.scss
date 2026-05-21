@@ -1,0 +1,9 @@
+@reference "../../../app/globals.css";
+
+.settings_panel {
+  @apply flex flex-col gap-1 rounded-card bg-surface p-5.5;
+
+  &_title {
+    @apply m-0 mb-2 text-thread;
+  }
+}
