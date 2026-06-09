@@ -1,0 +1,63 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.listing_gallery {
+  @apply flex flex-col gap-4;
+
+  &_main {
+    @apply relative m-0 flex aspect-4/3 flex-col items-center justify-center gap-2.5 rounded-card border border-line-subtle bg-panel text-muted;
+
+    .icon {
+      @apply size-21;
+      stroke-width: 1.2;
+    }
+  }
+
+  &_image {
+    @apply absolute inset-0 size-full rounded-card object-cover;
+  }
+
+  &_thumb_image {
+    @apply size-full rounded-control object-cover;
+  }
+
+  &_caption {
+    @apply text-note;
+  }
+
+  &_position {
+    @apply absolute right-3.5 bottom-3.5 rounded-control bg-canvas/80 px-2.75 py-1.25 text-count text-fg;
+  }
+
+  &_arrow {
+    @apply absolute top-1/2 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-canvas/80 text-fg;
+
+    &[data-side="left"] {
+      @apply left-3.5;
+    }
+
+    &[data-side="right"] {
+      @apply right-3.5;
+    }
+
+    @include hover {
+      @apply bg-brand/22;
+    }
+  }
+
+  &_thumbs {
+    @apply flex gap-2.5;
+  }
+
+  &_thumb {
+    @apply flex h-14 w-18 cursor-pointer items-center justify-center overflow-hidden rounded-control border border-line-subtle bg-field p-0 text-muted;
+
+    @include hover {
+      @apply border-line;
+    }
+
+    &[aria-pressed="true"] {
+      @apply border-2 border-brand text-brand-pale;
+    }
+  }
+}

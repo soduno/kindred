@@ -1,0 +1,64 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.listing_card {
+  @apply relative overflow-hidden rounded-card border border-transparent bg-surface transition;
+
+  &:hover {
+    @apply border-brand;
+  }
+
+  &_link {
+    @apply flex flex-col text-fg no-underline;
+  }
+
+  &_photo {
+    @apply relative flex aspect-4/3 items-center justify-center bg-panel text-muted;
+
+    &[data-tint="field"] {
+      @apply bg-field;
+    }
+  }
+
+  &_image {
+    @apply absolute inset-0 size-full object-cover;
+  }
+
+  &_badge {
+    @apply absolute top-2.5 left-2.5 rounded-control bg-canvas/80 px-2.5 py-1 text-badge text-brand-pale;
+  }
+
+  &_body {
+    @apply flex flex-col gap-1 px-3.5 pt-3 pb-3.5;
+  }
+
+  &_price {
+    @apply text-thread;
+  }
+
+  &_title {
+    @apply truncate text-action;
+  }
+
+  &_meta {
+    @apply text-hint text-muted;
+  }
+
+  &_save {
+    @apply absolute top-2.5 right-2.5 flex size-8.5 cursor-pointer items-center justify-center rounded-full border border-line bg-canvas/80 text-fg;
+
+    @include hover {
+      @apply border-brand;
+    }
+
+    @include press;
+
+    &[aria-pressed="true"] {
+      @apply border-brand bg-brand text-on-brand;
+
+      .icon {
+        fill: currentColor;
+      }
+    }
+  }
+}
