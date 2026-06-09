@@ -1,0 +1,67 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.listing_buy_box {
+  @apply flex flex-col gap-3.5 rounded-card bg-surface p-5;
+
+  &_badges {
+    @apply flex flex-wrap gap-2;
+  }
+
+  &_badge {
+    @apply rounded-control bg-field px-2.5 py-1 text-count text-body;
+
+    &[data-tone="brand"] {
+      @apply bg-brand/16 text-brand-pale;
+    }
+  }
+
+  &_title {
+    @apply m-0 text-listing;
+  }
+
+  &_price {
+    @apply m-0 text-price;
+  }
+
+  &_place {
+    @apply m-0 text-note text-muted;
+  }
+
+  &_form {
+    @apply flex flex-col gap-2.5;
+  }
+
+  &_quick {
+    @apply flex flex-wrap gap-1.5;
+  }
+
+  &_sent {
+    @apply flex flex-col gap-1.5 rounded-field border border-brand/35 bg-brand/10 p-3.5;
+  }
+
+  &_sent_title {
+    @apply m-0 text-action;
+  }
+
+  &_sent_text {
+    @apply m-0 text-note text-body;
+  }
+
+  &_link {
+    @include link;
+    @apply text-label no-underline;
+  }
+
+  &_actions {
+    @apply flex gap-2.5;
+
+    & > * {
+      @apply flex-1;
+    }
+  }
+
+  &_tip {
+    @apply m-0 text-hint text-muted;
+  }
+}
