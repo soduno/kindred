@@ -1,0 +1,46 @@
+@reference "../../../app/globals.css";
+
+.marketplace_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-market flex-col gap-4.5;
+  }
+
+  &_header {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  &_title {
+    @apply m-0 text-profile;
+  }
+
+  &_intro {
+    @apply m-0 mt-1 text-lead text-muted;
+  }
+
+  &_actions {
+    @apply flex gap-2.5;
+  }
+
+  &_search {
+    @apply flex flex-wrap items-center gap-2.5;
+
+    & > .search_field {
+      flex: 1 1 var(--container-panel-min);
+    }
+  }
+
+  &_location {
+    @apply m-0 flex items-center gap-1.5 text-label text-muted;
+  }
+
+  &_grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(var(--container-listing-card), 1fr));
+  }
+
+  &_empty {
+    @apply m-0 rounded-tile border border-dashed border-line bg-surface p-10 text-center text-lead text-muted;
+  }
+}

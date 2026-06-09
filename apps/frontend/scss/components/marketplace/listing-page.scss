@@ -1,0 +1,75 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.listing_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-market flex-col gap-4.5;
+  }
+
+  &_crumbs {
+    @apply flex items-center gap-3 text-lead text-muted;
+  }
+
+  &_crumb {
+    @include link;
+    @apply font-semibold no-underline;
+  }
+
+  &_body {
+    @apply flex flex-wrap items-start gap-6;
+  }
+
+  &_main {
+    @apply flex min-w-0 flex-col gap-4;
+    flex: 1 1 var(--container-hub-main);
+  }
+
+  &_description {
+    @apply flex flex-col gap-3 rounded-card bg-surface p-5;
+  }
+
+  &_section_title {
+    @apply m-0 text-section;
+  }
+
+  &_text {
+    @apply m-0 text-input text-copy;
+  }
+
+  &_details {
+    @apply m-0 grid gap-2.5 border-t border-line-subtle pt-3.5;
+    grid-template-columns: repeat(auto-fill, minmax(var(--container-detail-cell), 1fr));
+  }
+
+  &_detail_label {
+    @apply text-hint text-muted;
+  }
+
+  &_detail_value {
+    @apply m-0 text-action;
+  }
+
+  &_aside {
+    @apply sticky top-7 flex min-w-70 flex-col gap-4;
+    flex: 0 1 var(--spacing-listing-aside);
+  }
+
+  &_similar {
+    @apply flex flex-col gap-4;
+  }
+
+  &_similar_head {
+    @apply flex items-center justify-between;
+  }
+
+  &_similar_grid {
+    @apply grid gap-3.5;
+    grid-template-columns: repeat(auto-fill, minmax(var(--container-similar-card), 1fr));
+  }
+
+  &_empty {
+    @apply m-0 rounded-card bg-surface px-6 py-10 text-center text-lead text-muted;
+  }
+}
