@@ -1,0 +1,29 @@
+@reference "../../../app/globals.css";
+
+.seller_card {
+  @apply flex flex-col gap-3 rounded-card bg-surface p-4.5;
+
+  &_who {
+    @apply flex items-center gap-3;
+  }
+
+  &_names {
+    @apply min-w-0 flex-1;
+  }
+
+  &_name {
+    @apply m-0 text-nav;
+  }
+
+  &_meta {
+    @apply m-0 text-note text-muted;
+  }
+
+  &_stats {
+    @apply m-0 flex flex-wrap gap-4.5 text-note text-muted;
+  }
+
+  &_value {
+    @apply text-fg;
+  }
+}

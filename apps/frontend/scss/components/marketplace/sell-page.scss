@@ -1,0 +1,57 @@
+@reference "../../../app/globals.css";
+
+.sell_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-post flex-col gap-4.5;
+  }
+
+  &_top {
+    @apply flex items-center gap-3;
+  }
+
+  &_title {
+    @apply m-0 text-profile;
+  }
+
+  &_intro {
+    @apply m-0 mt-0.5 text-lead text-muted;
+  }
+
+  &_form {
+    @apply flex flex-col gap-4 rounded-card bg-surface p-5;
+  }
+
+  &_pair {
+    @apply flex flex-wrap gap-3;
+
+    & > * {
+      @apply min-w-0 flex-1;
+    }
+  }
+
+  &_photos {
+    @apply flex flex-col gap-3;
+  }
+
+  &_thumbs {
+    @apply m-0 grid list-none grid-cols-3 gap-2.5 p-0;
+  }
+
+  &_thumb {
+    @apply relative aspect-4/3 overflow-hidden rounded-control border border-line-subtle bg-field;
+  }
+
+  &_image {
+    @apply size-full object-cover;
+  }
+
+  &_remove {
+    @apply absolute top-1.5 right-1.5 rounded-control bg-canvas/80;
+  }
+
+  &_actions {
+    @apply flex items-center justify-end gap-4;
+  }
+}
