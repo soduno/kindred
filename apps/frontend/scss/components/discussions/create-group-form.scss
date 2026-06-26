@@ -1,0 +1,5 @@
+@reference "../../../app/globals.css";
+
+.create_group_form {
+  @apply flex flex-col gap-4;
+}

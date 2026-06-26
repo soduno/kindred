@@ -1,0 +1,34 @@
+@reference "../../../app/globals.css";
+
+.discussions_page {
+  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+
+  &_column {
+    @apply mx-auto flex max-w-hub flex-col gap-5;
+  }
+
+  &_header {
+    @apply flex flex-wrap items-end justify-between gap-4;
+  }
+
+  &_title {
+    @apply m-0 text-page;
+  }
+
+  &_intro {
+    @apply m-0 mt-1 text-lead text-muted;
+  }
+
+  &_tools {
+    @apply flex flex-wrap items-center gap-2.5;
+  }
+
+  &_body {
+    @apply flex flex-wrap items-start gap-6;
+  }
+
+  &_main {
+    @apply flex min-w-0 flex-col gap-4;
+    flex: 1 1 var(--container-hub-main);
+  }
+}
