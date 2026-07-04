@@ -1,0 +1,74 @@
+@reference "../../../app/globals.css";
+
+.group_aside {
+  @apply flex min-w-70 flex-col gap-4;
+  flex: 0 1 var(--spacing-group-aside);
+
+  &_panel {
+    @apply flex flex-col gap-3 rounded-card bg-surface p-4.5;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_description {
+    @apply m-0 text-lead text-copy;
+  }
+
+  &_fact {
+    @apply flex items-start gap-2.5;
+  }
+
+  &_fact_icon {
+    @apply mt-px flex shrink-0 text-brand-pale;
+  }
+
+  &_fact_title {
+    @apply m-0 text-action;
+  }
+
+  &_fact_text {
+    @apply m-0 text-hint text-muted;
+  }
+
+  &_rules {
+    @apply m-0 flex list-none flex-col gap-2.5 p-0;
+  }
+
+  &_rule {
+    @apply flex gap-2.5;
+  }
+
+  &_rule_number {
+    @apply flex size-5.5 shrink-0 items-center justify-center rounded-full bg-brand/16 text-count text-brand-pale;
+  }
+
+  &_rule_title {
+    @apply m-0 text-label;
+  }
+
+  &_admin {
+    @apply flex items-center gap-2.5;
+  }
+
+  &_event {
+    @apply flex-row items-center gap-3.5;
+  }
+
+  &_date {
+    @apply flex w-13 shrink-0 flex-col overflow-hidden rounded-control border border-line text-center;
+  }
+
+  &_month {
+    @apply bg-brand py-0.75 text-badge text-on-brand;
+  }
+
+  &_day {
+    @apply py-1 text-logo;
+  }
+
+  &_event_text {
+    @apply min-w-0 flex-1;
+  }
+}

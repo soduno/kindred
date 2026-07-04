@@ -1,0 +1,53 @@
+@reference "../../../app/globals.css";
+
+.group_about {
+  @apply flex flex-col gap-3.5 rounded-card bg-surface p-5;
+
+  &_text {
+    @apply m-0 text-input text-copy;
+  }
+
+  &_fact {
+    @apply flex items-start gap-3 text-brand-pale;
+  }
+
+  &_heading {
+    @apply m-0 text-action text-fg;
+  }
+
+  &_hint {
+    @apply m-0 text-note text-muted;
+  }
+
+  &_label {
+    @apply m-0 border-t border-line-subtle pt-3.5 text-eyebrow text-muted uppercase;
+  }
+
+  &_number {
+    @apply flex size-5.5 shrink-0 items-center justify-center rounded-full bg-brand/16 text-count text-brand-pale;
+  }
+
+  &_event {
+    @apply flex items-center gap-3.5;
+  }
+
+  &_date {
+    @apply flex w-13 shrink-0 flex-col overflow-hidden rounded-control border border-line text-center;
+  }
+
+  &_month {
+    @apply bg-brand py-0.75 text-badge text-on-brand;
+  }
+
+  &_day {
+    @apply py-1 text-logo;
+  }
+
+  &_event_text {
+    @apply flex-1;
+  }
+
+  &_empty {
+    @apply m-0 rounded-card bg-surface px-6 py-10 text-center text-lead text-muted;
+  }
+}
