@@ -1,0 +1,37 @@
+@reference "../../../app/globals.css";
+
+.group_members {
+  @apply flex flex-col gap-3 rounded-card bg-surface p-5;
+
+  &_head {
+    @apply flex items-baseline justify-between;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_total {
+    @apply text-note text-muted;
+  }
+
+  &_label {
+    @apply m-0 border-t border-line-subtle pt-3 text-eyebrow text-muted uppercase;
+  }
+
+  &_list {
+    @apply m-0 flex list-none flex-col gap-2.5 p-0;
+  }
+
+  &_row {
+    @apply flex items-center gap-3;
+  }
+
+  &_name {
+    @apply flex-1 text-action;
+  }
+
+  &_role {
+    @apply text-hint text-muted;
+  }
+}

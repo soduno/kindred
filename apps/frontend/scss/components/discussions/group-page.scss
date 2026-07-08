@@ -1,0 +1,38 @@
+@reference "../../../app/globals.css";
+
+.group_page {
+  @apply min-w-0 flex-1 pb-12;
+
+  &_top {
+    @apply border-b border-line-subtle;
+  }
+
+  &_frame {
+    @apply mx-auto max-w-hub px-10;
+  }
+
+  &_body {
+    @apply flex flex-wrap items-start gap-6 pt-6;
+  }
+
+  &_main {
+    @apply flex min-w-0 flex-col gap-4;
+    flex: 1 1 var(--container-hub-main);
+  }
+
+  &_heading {
+    @apply flex items-center justify-between;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_empty {
+    @apply m-0 rounded-card bg-surface px-6 py-10 text-center text-lead text-muted;
+  }
+
+  &_missing {
+    @apply m-0 flex-1 px-10 py-20 text-center text-lead text-muted;
+  }
+}
