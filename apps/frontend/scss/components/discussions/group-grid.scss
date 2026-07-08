@@ -1,0 +1,14 @@
+@reference "../../../app/globals.css";
+
+.group_grid {
+  @apply flex flex-col gap-4;
+
+  &_cards {
+    @apply grid gap-4;
+    grid-template-columns: repeat(auto-fill, minmax(var(--container-group-card), 1fr));
+  }
+
+  &_empty {
+    @apply m-0 rounded-tile border border-dashed border-line p-8 text-center text-lead text-muted;
+  }
+}

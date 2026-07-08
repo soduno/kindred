@@ -1,0 +1,72 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.group_header {
+  @apply pb-3;
+
+  &_cover {
+    @apply relative h-group-cover overflow-hidden rounded-b-banner bg-cover-ember text-brand/22;
+
+    &[data-cover="plum"] {
+      @apply bg-cover-plum;
+    }
+
+    &[data-cover="dusk"] {
+      @apply bg-cover-dusk;
+    }
+
+    &[data-cover="night"] {
+      @apply bg-cover-night;
+    }
+  }
+
+  &_cover_icon {
+    @apply absolute -top-22 -right-10 size-cover-mark;
+
+    .icon {
+      @apply size-full;
+      stroke-width: 0.6;
+    }
+  }
+
+  &_back {
+    @apply absolute top-4 left-4 flex h-9 items-center gap-1.5 rounded-full bg-canvas/70 pr-3.5 pl-2.5 text-label text-fg no-underline;
+
+    @include hover {
+      @apply bg-canvas;
+    }
+  }
+
+  &_identity {
+    @apply -mt-11 flex flex-wrap items-end gap-5 px-2;
+  }
+
+  &_names {
+    @apply min-w-0 pb-1.5;
+    flex: 1 1 var(--container-panel-min);
+  }
+
+  &_name {
+    @apply m-0 text-group;
+  }
+
+  &_meta {
+    @apply m-0 mt-1 flex flex-wrap items-center gap-2 text-lead text-muted;
+  }
+
+  &_count {
+    @apply text-fg;
+  }
+
+  &_actions {
+    @apply flex flex-wrap gap-2.5 pb-2.5;
+  }
+
+  &_friends {
+    @apply flex items-center gap-2.5 px-2 pt-3.5 text-note text-muted;
+  }
+
+  &_faces {
+    @apply flex -space-x-2;
+  }
+}
