@@ -1,0 +1,47 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.hub_aside {
+  @apply flex min-w-67.5 flex-col gap-4;
+  flex: 0 1 var(--spacing-hub-aside);
+
+  &_panel {
+    @apply flex flex-col gap-1.5 rounded-card bg-surface p-4.5;
+  }
+
+  &_head {
+    @apply mb-1.5 flex items-baseline justify-between;
+  }
+
+  &_title {
+    @apply m-0 text-section;
+  }
+
+  &_group {
+    @apply -mx-2 flex items-center gap-2.5 rounded-control p-2 text-fg no-underline;
+
+    @include hover {
+      @apply bg-brand/12;
+    }
+  }
+
+  &_suggestion {
+    @apply flex items-center gap-2.5 py-1.5;
+  }
+
+  &_text {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  &_name {
+    @apply text-action text-fg no-underline;
+  }
+
+  &_meta {
+    @apply text-hint text-muted;
+  }
+
+  &_count {
+    @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-count text-on-brand;
+  }
+}
