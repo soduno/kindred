@@ -1,0 +1,22 @@
+@use "../../interaction" as *;
+@reference "../../../app/globals.css";
+
+.joined_group_chips {
+  @apply flex gap-2.5 overflow-x-auto pb-0.5;
+
+  &_chip {
+    @apply flex h-group-chip shrink-0 items-center gap-2.5 rounded-tile border border-line-subtle bg-surface pr-3.5 pl-2 text-fg no-underline;
+
+    @include hover {
+      @apply bg-brand/12;
+    }
+  }
+
+  &_name {
+    @apply text-label;
+  }
+
+  &_dot {
+    @apply size-2 rounded-full bg-brand;
+  }
+}
