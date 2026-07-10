@@ -1,0 +1,17 @@
+@reference "../../../app/globals.css";
+
+.invite_list {
+  @apply m-0 flex max-h-80 list-none flex-col gap-1 overflow-y-auto p-0;
+
+  &_row {
+    @apply rounded-control px-2 py-1.5;
+  }
+
+  &_person {
+    @apply flex items-center gap-2.5 text-action text-fg;
+  }
+
+  &_done {
+    @apply m-0 text-lead text-body;
+  }
+}
