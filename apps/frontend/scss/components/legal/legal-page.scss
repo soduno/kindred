@@ -1,0 +1,49 @@
+@reference "../../../app/globals.css";
+
+.legal_page {
+  @apply min-h-screen bg-canvas text-fg;
+
+  &_top {
+    @apply mx-auto flex max-w-post items-center justify-between px-6 py-6;
+  }
+
+  &_home {
+    @apply text-fg no-underline;
+  }
+
+  &_nav {
+    @apply flex gap-5 text-lead;
+  }
+
+  &_main {
+    @apply mx-auto max-w-post px-6 pb-16;
+  }
+
+  &_document {
+    @apply flex flex-col gap-4 rounded-card bg-surface p-8;
+  }
+
+  &_title {
+    @apply m-0 text-page;
+  }
+
+  &_updated {
+    @apply m-0 text-eyebrow text-muted uppercase;
+  }
+
+  &_intro {
+    @apply m-0 text-input text-body;
+  }
+
+  &_section {
+    @apply flex flex-col gap-2 border-t border-line-subtle pt-4;
+  }
+
+  &_heading {
+    @apply m-0 text-section;
+  }
+
+  &_text {
+    @apply m-0 text-lead text-copy;
+  }
+}
