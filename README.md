@@ -128,6 +128,7 @@ run on 30002 and 40002 so they don't clash with other projects on the usual 3000
 | `pnpm infra:up` / `pnpm infra:down` | Start / stop Postgres, Redis and the proxy |
 | `pnpm db:migrate` | Create and apply a migration after editing `packages/db/prisma/schema.prisma` |
 | `pnpm db:deploy` | Apply existing migrations |
+| `pnpm db:seed` | Fill the database with the test users and their content (see [Test users](#test-users)) |
 | `pnpm lint` / `pnpm format` | Biome check / fix |
 | `pnpm typecheck` | TypeScript across every package |
 | `pnpm test` | API end-to-end tests |
@@ -136,3 +137,32 @@ run on 30002 and 40002 so they don't clash with other projects on the usual 3000
 ## Contributing
 
 Before you push: `pnpm lint && pnpm typecheck && pnpm test`.
+
+## Test users
+
+The local database has ten users. Every one of them has the password `1234`, and you can log in
+with either the username or the email. This is for development only: sign-up asks for at least 8
+characters, so `1234` can never end up on a real account.
+
+| Username | Email | Name |
+| --- | --- | --- |
+| `simon` | mail@simonduun.com | Simon Duun Andersen |
+| `maja_holm` | maja_holm@kindred.local | Maja Holm |
+| `jonas_bk` | jonas_bk@kindred.local | Jonas Bech |
+| `freja_lind` | freja_lind@kindred.local | Freja Lind |
+| `oskar_n` | oskar_n@kindred.local | Oskar Nielsen |
+| `ida_sk` | ida_sk@kindred.local | Ida Skov |
+| `emil_dahl` | emil_dahl@kindred.local | Emil Dahl |
+| `sofie_r` | sofie_r@kindred.local | Sofie Rasmussen |
+| `lucas_vang` | lucas_vang@kindred.local | Lucas Vang |
+| `clara_moe` | clara_moe@kindred.local | Clara Moe |
+
+`simon` is the real account. The other nine come from the seed (`pnpm db:seed`, in
+`packages/db/src/seed/`), which gives everyone posts, replies, reactions, follows, follow requests,
+conversations (with a few Love and Dislike reactions), notifications, stories, discussions,
+community memberships and marketplace listings. All of it lives in Postgres; the frontend has no
+mock data.
+
+Running the seed again deletes the nine seeded users (every `@kindred.local` address) with
+everything they made, creates them afresh around whichever real accounts exist, and recounts every
+counter. `kindred.local` is a local-only domain, so no email ever goes out to them.
