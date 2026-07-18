@@ -1,0 +1,21 @@
+@reference "../../../app/globals.css";
+
+.thread_comments {
+  @apply flex flex-col gap-3.5 px-4.5 pt-2.5 pb-4;
+
+  &_more {
+    @apply cursor-pointer self-start border-0 bg-transparent p-0 text-label text-body transition;
+
+    &:hover {
+      @apply text-fg;
+    }
+  }
+
+  &_form {
+    @apply flex items-center gap-2.5;
+  }
+
+  &_locked {
+    @apply m-0 rounded-control bg-field px-3 py-2 text-note text-muted;
+  }
+}
