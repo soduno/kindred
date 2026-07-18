@@ -166,3 +166,19 @@ mock data.
 Running the seed again deletes the nine seeded users (every `@kindred.local` address) with
 everything they made, creates them afresh around whichever real accounts exist, and recounts every
 counter. `kindred.local` is a local-only domain, so no email ever goes out to them.
+## Production
+
+`compose.prod.yml` runs Postgres, Redis, the migrations, the API and the frontend in Docker, from
+one image built by the `Dockerfile`. The frontend is published on `127.0.0.1:3103` and the API on
+`127.0.0.1:3104`, for a reverse proxy on the host to serve over HTTPS. The API can live under a
+path such as `/api` on the frontend's host: strip the prefix in the proxy and rewrite the refresh
+cookie's `Path=/auth` to `Path=/api/auth`.
+
+```sh
+cp .env.production.example .env.production   # fill in the secrets, WEB_ORIGIN and MEDIA_PUBLIC_URL
+echo "KINDRED_API_URL=https://kindred.example.com/api" > .env   # baked into the frontend build
+docker compose -f compose.prod.yml up -d --build
+```
+
+Deploy a new version with `git pull` and the same `up -d --build`; migrations run before the API
+starts. Uploaded images live in the `media` volume.
