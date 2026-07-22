@@ -15,6 +15,7 @@
     "migrate:dev": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
     "seed": "pnpm build && node dist/seed/seed.js",
+    "demo-reset": "pnpm build && node dist/seed/seed.js --demo",
     "typecheck": "prisma generate && tsc --noEmit"
   },
   "dependencies": {

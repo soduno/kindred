@@ -67,6 +67,16 @@ export const ResetPasswordBody = z.object({
   token: z.string().min(1).max(200),
   password: RegisterBody.shape.password,
 });
+/**
+ * Demo login, for showing the project off; only when the API runs with DEMO_LOGIN=true. GET /auth/demo
+ * lists the demo accounts as PublicUser[] (empty when it is off), POST /auth/demo logs in as one without
+ * a password (404 when it is off). The hourly demo reset recreates them, so what guests do is undone.
+ * Their handle and email can't be changed (403 "demo_account").
+ */
+export const DEMO_HANDLES = ["demo_1", "demo_2"] as const;
+export const DemoLoginBody = z.object({ handle: z.enum(DEMO_HANDLES) });
+export type DemoLoginInput = z.input<typeof DemoLoginBody>;
+
 export type RegisterInput = z.input<typeof RegisterBody>;
 export type LoginInput = z.input<typeof LoginBody>;
 export type ChangePasswordInput = z.input<typeof ChangePasswordBody>;
