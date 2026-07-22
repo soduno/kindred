@@ -4,8 +4,12 @@ import type { SmtpConfig } from "../config/app.config.js";
 import { Mailer, type MailMessage } from "./mailer.js";
 
 const SMTPS_PORT = 465;
+const SUBMISSION_PORT = 587;
 
-/** Sends through an SMTP server, e.g. smtp.simply.com. Port 465 is implicit TLS; 587 upgrades with STARTTLS. */
+/**
+ * Sends through an SMTP server, e.g. smtp.simply.com. Port 465 is implicit TLS; 587 must upgrade
+ * with STARTTLS. Port 25 is the server's own mail server (smtp.duun.me): plain text, no login.
+ */
 @Injectable()
 export class SmtpMailer extends Mailer implements OnModuleInit, OnModuleDestroy {
   private readonly log = new Logger("Mail");
@@ -20,8 +24,8 @@ export class SmtpMailer extends Mailer implements OnModuleInit, OnModuleDestroy 
       host: smtp.host,
       port: smtp.port,
       secure: smtp.port === SMTPS_PORT,
-      requireTLS: smtp.port !== SMTPS_PORT,
-      auth: { user: smtp.user, pass: smtp.pass },
+      requireTLS: smtp.port === SUBMISSION_PORT,
+      auth: smtp.user ? { user: smtp.user, pass: smtp.pass } : undefined,
       pool: true,
     });
   }
