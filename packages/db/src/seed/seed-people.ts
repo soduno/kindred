@@ -1,6 +1,6 @@
 import type { PrismaClient } from "../generated/client.js";
 import { SEED_PEOPLE } from "./data/people.js";
-import { SEED_EMAIL_DOMAIN, SEED_PASSWORD } from "./seed.constants.js";
+import { SEED_EMAIL_DOMAIN } from "./seed.constants.js";
 import { dateHoursAgo, hoursAgo } from "./seed-clock.js";
 import { hashPassword } from "./seed-password.js";
 import type { SeedRandom } from "./seed-random.js";
@@ -15,8 +15,8 @@ export async function removeSamplePeople(db: PrismaClient): Promise<number> {
 }
 
 /** The people around the real users, with real names, active within the last day. */
-export async function createSamplePeople(db: PrismaClient, random: SeedRandom): Promise<string[]> {
-  const passwordHash = hashPassword(SEED_PASSWORD);
+export async function createSamplePeople(db: PrismaClient, random: SeedRandom, password: string): Promise<string[]> {
+  const passwordHash = hashPassword(password);
   const rows = SEED_PEOPLE.map((person, index) => ({
     ...hoursAgo(24 * (90 - index * 5)),
     handle: person.handle,
