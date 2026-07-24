@@ -1,5 +1,5 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from "@nestjs/common";
-import type { RegisterResult, Session } from "@some/contracts";
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from "@nestjs/common";
+import type { PublicUser, RegisterResult, Session } from "@some/contracts";
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { ActivationService } from "./activation.service.js";
 import { REFRESH_COOKIE } from "./auth.constants.js";
@@ -9,6 +9,7 @@ import { SessionId, UserId } from "./current-user.decorator.js";
 import {
   ActivateAccountDto,
   ChangePasswordDto,
+  DemoLoginDto,
   LoginDto,
   RegisterDto,
   RequestActivationDto,
@@ -57,6 +58,21 @@ export class AuthController {
     @Res({ passthrough: true }) res: FastifyReply,
   ): Promise<Session> {
     return this.cookie.attach(res, await this.auth.login(body.handle, body.password, client));
+  }
+
+  @Get("demo")
+  demoAccounts(): Promise<PublicUser[]> {
+    return this.auth.demoAccounts();
+  }
+
+  @Post("demo")
+  @HttpCode(HttpStatus.OK)
+  async demoLogin(
+    @Body() body: DemoLoginDto,
+    @Client() client: ClientInfo,
+    @Res({ passthrough: true }) res: FastifyReply,
+  ): Promise<Session> {
+    return this.cookie.attach(res, await this.auth.loginAsDemo(body.handle, client));
   }
 
   @Post("refresh")

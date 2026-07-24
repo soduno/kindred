@@ -18,11 +18,14 @@ const REFERENCE_COMMUNITIES = [
 ];
 
 /** Boots the real app against the Postgres and Redis in .env / CI service containers. */
-export async function startTestApp(): Promise<{ app: NestFastifyApplication; baseUrl: string; wsUrl: string }> {
+export async function startTestApp(
+  env: NodeJS.ProcessEnv = {},
+): Promise<{ app: NestFastifyApplication; baseUrl: string; wsUrl: string }> {
   const config = new AppConfig({
     ...process.env,
     JWT_SECRET: process.env.JWT_SECRET ?? "x".repeat(32),
     MEDIA_DIR: join(tmpdir(), "some-test-media"),
+    ...env,
   });
   const app = await createApp(config, { logger: false });
   captureMail(app);
