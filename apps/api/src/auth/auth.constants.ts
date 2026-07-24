@@ -11,6 +11,9 @@ export const LOGIN_FAILURE_WINDOW_SECONDS = 15 * 60;
 /** Sign-ups per IP. */
 export const REGISTER_LIMIT = 10;
 export const REGISTER_WINDOW_SECONDS = 60 * 60;
+/** Demo logins per IP; each one stores a refresh token, so the table can't be flooded. */
+export const DEMO_LOGIN_LIMIT = 30;
+export const DEMO_LOGIN_WINDOW_SECONDS = 60 * 60;
 /** Reset requests: per IP answers 429; per address the extra emails are silently skipped. */
 export const RESET_REQUEST_IP_LIMIT = 10;
 export const RESET_REQUEST_EMAIL_LIMIT = 3;

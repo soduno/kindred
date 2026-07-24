@@ -24,6 +24,7 @@ export class AppConfig {
   readonly smtp: SmtpConfig | null;
   readonly mediaDir: string;
   readonly mediaPublicUrl: string;
+  readonly demoLogin: boolean;
 
   constructor(source: NodeJS.ProcessEnv = process.env) {
     const e = EnvSchema.parse(source);
@@ -44,6 +45,7 @@ export class AppConfig {
       : null;
     this.mediaDir = e.MEDIA_DIR;
     this.mediaPublicUrl = e.MEDIA_PUBLIC_URL.replace(/\/$/, "");
+    this.demoLogin = e.DEMO_LOGIN;
   }
 
   get isProd() {

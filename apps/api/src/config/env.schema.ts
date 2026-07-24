@@ -22,4 +22,6 @@ export const EnvSchema = z.object({
   /** Where uploaded images are stored, and the public URL they are served from. */
   MEDIA_DIR: z.string().default("storage/media"),
   MEDIA_PUBLIC_URL: z.string().default("http://localhost:40002/media"),
+  /** Lets anyone log in as the demo accounts without a password. Never on a real installation. */
+  DEMO_LOGIN: z.stringbool().default(false),
 });

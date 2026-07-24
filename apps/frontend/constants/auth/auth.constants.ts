@@ -49,5 +49,6 @@ export const AUTH_ERROR_MESSAGES: Record<string, string> = {
   invalid_reset_token: "This link has expired or was already used. Ask for a new one.",
   invalid_activation_token: "This activation link has expired or was already used. Get a new one below.",
   account_not_activated: "Your account isn't activated yet. Open the link we emailed you.",
+  demo_account: "Demo accounts keep their username and email.",
 };
 export const FALLBACK_ERROR_MESSAGE = "Something went wrong. Try again.";
