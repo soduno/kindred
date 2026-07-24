@@ -5,16 +5,19 @@ import {
   HttpException,
   HttpStatus,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import type { PublicUser, RegisterResult, Session } from "@some/contracts";
+import { DEMO_HANDLES, type DemoLoginInput, type PublicUser, type RegisterResult, type Session } from "@some/contracts";
 import { AppConfig } from "../config/app.config.js";
 import { RateLimiter } from "../infra/rate-limiter.js";
 import { UsersRepository } from "../users/users.repository.js";
 import type { AccessClaims } from "./access-claims.js";
 import { ActivationService } from "./activation.service.js";
 import {
+  DEMO_LOGIN_LIMIT,
+  DEMO_LOGIN_WINDOW_SECONDS,
   LOGIN_FAILURE_LIMIT,
   LOGIN_FAILURE_WINDOW_SECONDS,
   REFRESH_TOKEN_BYTES,
@@ -84,6 +87,21 @@ export class AuthService {
     // Only said once the password is right, so it doesn't reveal which accounts exist.
     if (!found.emailVerifiedAt) throw new ForbiddenException("account_not_activated");
     const { passwordHash: _, emailVerifiedAt: __, ...user } = found;
+    return this.issue(user, client);
+  }
+
+  /** The accounts the login page offers; none unless DEMO_LOGIN is on. */
+  async demoAccounts(): Promise<PublicUser[]> {
+    if (!this.config.demoLogin) return [];
+    return this.users.findPublicByHandles(DEMO_HANDLES);
+  }
+
+  /** Logs in as a demo account without a password. The route doesn't exist unless DEMO_LOGIN is on. */
+  async loginAsDemo(handle: DemoLoginInput["handle"], client: ClientInfo): Promise<IssuedSession> {
+    if (!this.config.demoLogin) throw new NotFoundException();
+    if (!(await this.limiter.hit(`demo:${client.ip}`, DEMO_LOGIN_LIMIT, DEMO_LOGIN_WINDOW_SECONDS))) throw tooMany();
+    const [user] = await this.users.findPublicByHandles([handle]);
+    if (!user) throw new NotFoundException();
     return this.issue(user, client);
   }
 

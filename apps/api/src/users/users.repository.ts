@@ -30,6 +30,15 @@ export class UsersRepository {
     });
   }
 
+  /** Served by the unique index on handle. */
+  findPublicByHandles(handles: readonly string[]): Promise<PublicUser[]> {
+    return this.db.user.findMany({
+      where: { handle: { in: [...handles] } },
+      orderBy: { handle: "asc" },
+      select: publicUserSelect,
+    });
+  }
+
   findPasswordHash(id: string) {
     return this.db.user.findUnique({ where: { id }, select: { passwordHash: true } });
   }
