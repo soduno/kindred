@@ -1,6 +1,7 @@
 "use client";
 
 import { AuthFormHeader } from "@/components/auth/auth-form-header";
+import { DemoLoginButtons } from "@/components/auth/demo-login-buttons";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FormError } from "@/components/ui/form-error";
 import { PrimaryButton } from "@/components/ui/primary-button";
@@ -50,6 +51,7 @@ export function LoginForm() {
       <PrimaryButton type="submit" busy={form.busy} disabled={!form.canSubmit}>
         {form.submitLabel}
       </PrimaryButton>
+      <DemoLoginButtons />
     </form>
   );
 }

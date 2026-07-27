@@ -1,0 +1,13 @@
+@reference "../../../app/globals.css";
+
+.demo_login_buttons {
+  @apply flex flex-col gap-3 border-t border-line-subtle pt-4.5;
+
+  &_title {
+    @apply m-0 text-center text-note text-muted;
+  }
+
+  &_row {
+    @apply flex gap-3;
+  }
+}
