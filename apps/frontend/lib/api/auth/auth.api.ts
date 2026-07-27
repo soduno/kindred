@@ -1,7 +1,9 @@
 import type {
   ActivateAccountInput,
   ChangePasswordInput,
+  DemoLoginInput,
   LoginInput,
+  PublicUser,
   RegisterInput,
   RegisterResult,
   RequestActivationInput,
@@ -13,6 +15,15 @@ import type { ApiClient } from "@/lib/api/api-client";
 
 export function login(client: ApiClient, body: LoginInput): Promise<Session> {
   return client.call("POST", "/auth/login", body);
+}
+
+/** Empty unless the API runs with demo login on. */
+export function fetchDemoAccounts(client: ApiClient): Promise<PublicUser[]> {
+  return client.call("GET", "/auth/demo");
+}
+
+export function demoLogin(client: ApiClient, body: DemoLoginInput): Promise<Session> {
+  return client.call("POST", "/auth/demo", body);
 }
 
 /** Creates the account and emails the activation link; there is no session yet. */

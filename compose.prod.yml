@@ -63,6 +63,20 @@ services:
     ports: ["127.0.0.1:${KINDRED_PORT:-3103}:30002"]
     depends_on: [api]
 
+  # With DEMO_LOGIN=true: resets the database to the demo data at start and then every hour, so new
+  # accounts, everything guests made and their uploaded images disappear. Without it, it exits straight away.
+  demo-reset:
+    <<: *app
+    working_dir: /app/packages/db
+    volumes: [media:/app/apps/api/storage/media]
+    command:
+      - sh
+      - -c
+      - '[ "$$DEMO_LOGIN" = true ] || exit 0; while true; do node dist/seed/seed.js --demo; sleep 3600; done'
+    restart: on-failure
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
 volumes:
   pgdata:
   redisdata:

@@ -15,6 +15,7 @@
     "db:migrate": "pnpm --filter @some/db migrate:dev",
     "db:deploy": "pnpm --filter @some/db migrate:deploy",
     "db:seed": "pnpm --filter @some/db seed",
+    "db:demo-reset": "pnpm --filter @some/db demo-reset",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
     "lint": "biome check .",
