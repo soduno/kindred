@@ -7,3 +7,9 @@
     @apply hidden;
   }
 }
+
+@variant max-xl {
+  .discover_aside {
+    @apply mx-auto w-full max-w-feed px-4 py-5;
+  }
+}

@@ -4,7 +4,7 @@
   @apply m-0 flex shrink-0 flex-col items-center gap-3;
 
   &_frame {
-    @apply relative h-preview-height w-preview-width overflow-hidden rounded-banner border border-line-subtle shadow-preview;
+    @apply relative h-preview-height w-preview-width max-w-full overflow-hidden rounded-banner border border-line-subtle shadow-preview;
   }
 
   &_head {
@@ -30,4 +30,8 @@
   &_caption {
     @apply text-hint text-muted;
   }
+}
+
+.story_preview {
+  @apply min-w-0 max-w-full;
 }

@@ -8,7 +8,7 @@
   }
 
   &_frame {
-    @apply mx-auto max-w-hub px-10;
+    @apply mx-auto max-w-hub px-3 md:px-10;
   }
 
   &_body {
@@ -33,6 +33,6 @@
   }
 
   &_missing {
-    @apply m-0 flex-1 px-10 py-20 text-center text-lead text-muted;
+    @apply m-0 flex-1 px-3 md:px-10 py-20 text-center text-lead text-muted;
   }
 }

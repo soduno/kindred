@@ -5,7 +5,7 @@
 
   &_cards {
     @apply grid gap-4;
-    grid-template-columns: repeat(auto-fill, minmax(var(--container-group-card), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--container-group-card)), 1fr));
   }
 
   &_empty {

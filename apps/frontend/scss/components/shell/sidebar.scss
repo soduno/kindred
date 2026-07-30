@@ -23,6 +23,7 @@
       @apply bg-hover text-fg;
     }
 
+    &[aria-expanded="true"],
     &[aria-current="page"] {
       @apply bg-brand/14 text-brand-mist;
     }
@@ -38,5 +39,58 @@
 
   &_actions {
     @apply flex flex-col gap-3;
+  }
+}
+
+.sidebar_notifications,
+.sidebar_bell[aria-expanded],
+.sidebar_toggle {
+  @apply hidden;
+}
+
+@variant max-lg {
+  .sidebar {
+    @apply static h-auto overflow-visible bg-surface p-0;
+
+    &_top {
+      @apply h-14 shrink-0 gap-2 px-3;
+    }
+
+    &_bell {
+      @apply size-11 shrink-0;
+
+      &[href] {
+        @apply hidden;
+      }
+
+      &[aria-expanded] {
+        @apply flex cursor-pointer border-0 p-0;
+      }
+
+      &[aria-expanded="false"] {
+        @apply bg-transparent;
+      }
+    }
+
+    &_toggle {
+      @apply flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-fg;
+    }
+
+    &_notifications,
+    &_body {
+      @apply my-0 min-h-0 flex-1 overflow-y-auto overscroll-contain bg-canvas p-4;
+    }
+
+    &[data-expanded="true"] {
+      @apply h-dvh;
+    }
+
+    &[data-panel="notifications"] .sidebar_notifications {
+      @apply block px-3;
+    }
+
+    &:not([data-panel="menu"]) .sidebar_body {
+      @apply hidden;
+    }
   }
 }

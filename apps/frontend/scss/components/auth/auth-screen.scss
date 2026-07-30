@@ -8,3 +8,17 @@
     flex: 1 1 var(--container-auth-wide);
   }
 }
+
+@variant max-sm {
+  .auth_screen {
+    @apply p-3;
+
+    &_panel {
+      @apply min-w-0 px-1 py-4;
+    }
+
+    .auth_hero {
+      @apply min-w-0 px-5 py-6;
+    }
+  }
+}

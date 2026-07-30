@@ -7,3 +7,36 @@
     @apply m-0 flex flex-1 items-center justify-center text-lead text-muted;
   }
 }
+
+@variant max-lg {
+  .messages_page {
+    height: calc(100dvh - 56px);
+  }
+}
+
+@variant max-md {
+  .messages_page {
+    @apply flex-col;
+
+    .inbox_pane {
+      @apply w-full border-r-0 border-b pt-2;
+      max-height: 38%;
+    }
+
+    .inbox_pane:only-child,
+    &:has(.messages_page_empty) .inbox_pane {
+      max-height: none;
+      flex: 1;
+    }
+
+    .chat_pane {
+      @apply min-h-0;
+    }
+
+    .chat_pane_head,
+    .chat_pane_messages,
+    .chat_pane_composer {
+      @apply gap-2 px-3 py-2;
+    }
+  }
+}

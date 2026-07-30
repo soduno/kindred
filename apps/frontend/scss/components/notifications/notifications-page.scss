@@ -1,7 +1,7 @@
 @reference "../../../app/globals.css";
 
 .notifications_page {
-  @apply min-w-0 flex-1 px-14 pt-10 pb-16;
+  @apply min-w-0 flex-1 px-3 md:px-14 pt-10 pb-16;
 
   &_column {
     @apply mx-auto flex max-w-list flex-col gap-4.5;

@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { QuickChat } from "@/components/quick-chat/quick-chat";
 import { Sidebar } from "@/components/shell/sidebar";

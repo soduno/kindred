@@ -24,3 +24,11 @@
     @apply ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-count text-on-brand;
   }
 }
+
+.tab_bar {
+  @apply min-w-0 overflow-x-auto whitespace-nowrap;
+
+  &_tab {
+    @apply shrink-0;
+  }
+}
