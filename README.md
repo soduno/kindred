@@ -23,26 +23,26 @@ accent that carries through every hover, active tab, button and avatar ring.
 
 ## Features
 
-| Area | What you can do |
-| --- | --- |
-| **Discover feed** | Following and For you tabs, feed settings (hide replies or reposts, muted words, topics) |
-| **Posts and reactions** | Reactions instead of likes (Love, Haha, Fire, Wow, Sad), one per person, with live counts; threaded replies |
-| **Stories** | 24-hour stories with text or photo, audience (public, followers, close friends), full-screen viewer |
-| **Messages** | 1:1 inbox with read receipts, typing indicators and unread badges, plus a docked quick chat |
-| **Notifications** | Grouped ("Anna and 12 others reacted"), pushed live, with an unread bell |
-| **Profiles and walls** | Public by default, optional private account with follow requests; the owner decides who can post on their wall and can require approval |
-| **Connections** | Followers, following, requests, suggestions and close friends |
-| **Discussions** | Topic threads and communities |
-| **Marketplace** | List items for sale with photos and contact the seller by DM |
-| **Account** | Sign up, log in, password reset by email, active sessions, privacy and notification settings |
+| Area                    | What you can do                                                                                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Discover feed**       | Following and For you tabs, feed settings (hide replies or reposts, muted words, topics)                                                |
+| **Posts and reactions** | Reactions instead of likes (Love, Haha, Fire, Wow, Sad), one per person, with live counts; threaded replies                             |
+| **Stories**             | 24-hour stories with text or photo, audience (public, followers, close friends), full-screen viewer                                     |
+| **Messages**            | 1:1 inbox with read receipts, typing indicators and unread badges, plus a docked quick chat                                             |
+| **Notifications**       | Grouped ("Anna and 12 others reacted"), pushed live, with an unread bell                                                                |
+| **Profiles and walls**  | Public by default, optional private account with follow requests; the owner decides who can post on their wall and can require approval |
+| **Connections**         | Followers, following, requests, suggestions and close friends                                                                           |
+| **Discussions**         | Topic threads and communities                                                                                                           |
+| **Marketplace**         | List items for sale with photos and contact the seller by DM                                                                            |
+| **Account**             | Sign up, log in, password reset by email, active sessions, privacy and notification settings                                            |
 
 ## Screens
 
-| | |
-| --- | --- |
-| ![Messages](docs/screenshots/messages.png) **Messages** | ![Profile](docs/screenshots/profile.png) **Profile and wall** |
-| ![Stories](docs/screenshots/stories.png) **Stories** | ![Marketplace](docs/screenshots/marketplace.png) **Marketplace** |
-| ![Notifications](docs/screenshots/notifications.png) **Notifications** | ![Log in](docs/screenshots/login.png) **Log in** |
+|                                                                        |                                                                  |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![Messages](docs/screenshots/messages.png) **Messages**                | ![Profile](docs/screenshots/profile.png) **Profile and wall**    |
+| ![Stories](docs/screenshots/stories.png) **Stories**                   | ![Marketplace](docs/screenshots/marketplace.png) **Marketplace** |
+| ![Notifications](docs/screenshots/notifications.png) **Notifications** | ![Log in](docs/screenshots/login.png) **Log in**                 |
 
 ## How it works
 
@@ -62,12 +62,12 @@ Browser ──HTTP──▶ NestJS API (Fastify) ──▶ PostgreSQL (Prisma)
 - **Auth:** short-lived JWT access tokens in memory, rotating refresh tokens in an httpOnly
   `SameSite=Strict` cookie, with reuse detection that revokes the whole session chain.
 
-| Path | What |
-| --- | --- |
-| `apps/api` | NestJS 11 on the Fastify adapter: REST API and the `/ws` WebSocket gateway, one module per domain |
-| `apps/frontend` | Next.js 16 (App Router, React 19), TanStack Query, Tailwind 4 + SCSS |
-| `packages/contracts` | Zod schemas, DTOs and realtime event types shared by API and frontend |
-| `packages/db` | Prisma 7 schema, migrations and generated client |
+| Path                 | What                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
+| `apps/api`           | NestJS 11 on the Fastify adapter: REST API and the `/ws` WebSocket gateway, one module per domain |
+| `apps/frontend`      | Next.js 16 (App Router, React 19), TanStack Query, Tailwind 4 + SCSS                              |
+| `packages/contracts` | Zod schemas, DTOs and realtime event types shared by API and frontend                             |
+| `packages/db`        | Prisma 7 schema, migrations and generated client                                                  |
 
 pnpm workspaces + Turborepo · Biome for lint and format · Vitest end-to-end tests against real
 Postgres and Redis.
@@ -110,29 +110,29 @@ pnpm dev        # API and frontend with hot reload
 
 Open **http://kindred.local**. The API is at http://api.kindred.local.
 
-| | URL | Port on the machine |
-| --- | --- | --- |
-| Frontend | http://kindred.local | 30002 |
-| API + WebSocket | http://api.kindred.local | 40002 |
-| Postgres | `localhost:5432` | 5432 |
-| Redis | `localhost:6379` | 6379 |
+|                 | URL                      | Port on the machine |
+| --------------- | ------------------------ | ------------------- |
+| Frontend        | http://kindred.local     | 30002               |
+| API + WebSocket | http://api.kindred.local | 40002               |
+| Postgres        | `localhost:5432`         | 5432                |
+| Redis           | `localhost:6379`         | 6379                |
 
 The Caddy proxy (`infra/Caddyfile`) listens on port 80, so nothing else may hold it. The apps
 run on 30002 and 40002 so they don't clash with other projects on the usual 3000 and 4000.
 
 ## Commands
 
-| Command | Does |
-| --- | --- |
-| `pnpm dev` | API and frontend in watch mode |
-| `pnpm infra:up` / `pnpm infra:down` | Start / stop Postgres, Redis and the proxy |
-| `pnpm db:migrate` | Create and apply a migration after editing `packages/db/prisma/schema.prisma` |
-| `pnpm db:deploy` | Apply existing migrations |
-| `pnpm db:seed` | Fill the database with the test users and their content (see [Test users](#test-users)) |
-| `pnpm lint` / `pnpm format` | Biome check / fix |
-| `pnpm typecheck` | TypeScript across every package |
-| `pnpm test` | API end-to-end tests |
-| `pnpm build` | Production builds |
+| Command                             | Does                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `pnpm dev`                          | API and frontend in watch mode                                                          |
+| `pnpm infra:up` / `pnpm infra:down` | Start / stop Postgres, Redis and the proxy                                              |
+| `pnpm db:migrate`                   | Create and apply a migration after editing `packages/db/prisma/schema.prisma`           |
+| `pnpm db:deploy`                    | Apply existing migrations                                                               |
+| `pnpm db:seed`                      | Fill the database with the test users and their content (see [Test users](#test-users)) |
+| `pnpm lint` / `pnpm format`         | Biome check / fix                                                                       |
+| `pnpm typecheck`                    | TypeScript across every package                                                         |
+| `pnpm test`                         | API end-to-end tests                                                                    |
+| `pnpm build`                        | Production builds                                                                       |
 
 ## Contributing
 
@@ -144,18 +144,18 @@ The local database has ten users. Every one of them has the password `1234`, and
 with either the username or the email. This is for development only: sign-up asks for at least 8
 characters, so `1234` can never end up on a real account.
 
-| Username | Email | Name |
-| --- | --- | --- |
-| `simon` | mail@simonduun.com | Simon Duun Andersen |
-| `maja_holm` | maja_holm@kindred.local | Maja Holm |
-| `jonas_bk` | jonas_bk@kindred.local | Jonas Bech |
-| `freja_lind` | freja_lind@kindred.local | Freja Lind |
-| `oskar_n` | oskar_n@kindred.local | Oskar Nielsen |
-| `ida_sk` | ida_sk@kindred.local | Ida Skov |
-| `emil_dahl` | emil_dahl@kindred.local | Emil Dahl |
-| `sofie_r` | sofie_r@kindred.local | Sofie Rasmussen |
-| `lucas_vang` | lucas_vang@kindred.local | Lucas Vang |
-| `clara_moe` | clara_moe@kindred.local | Clara Moe |
+| Username     | Email                    | Name                |
+| ------------ | ------------------------ | ------------------- |
+| `simon`      | mail@simonduun.com       | Simon Duun Andersen |
+| `maja_holm`  | maja_holm@kindred.local  | Maja Holm           |
+| `jonas_bk`   | jonas_bk@kindred.local   | Jonas Bech          |
+| `freja_lind` | freja_lind@kindred.local | Freja Lind          |
+| `oskar_n`    | oskar_n@kindred.local    | Oskar Nielsen       |
+| `ida_sk`     | ida_sk@kindred.local     | Ida Skov            |
+| `emil_dahl`  | emil_dahl@kindred.local  | Emil Dahl           |
+| `sofie_r`    | sofie_r@kindred.local    | Sofie Rasmussen     |
+| `lucas_vang` | lucas_vang@kindred.local | Lucas Vang          |
+| `clara_moe`  | clara_moe@kindred.local  | Clara Moe           |
 
 `simon` is the real account. The other nine come from the seed (`pnpm db:seed`, in
 `packages/db/src/seed/`), which gives everyone posts, replies, reactions, follows, follow requests,
@@ -166,6 +166,7 @@ mock data.
 Running the seed again deletes the nine seeded users (every `@kindred.local` address) with
 everything they made, creates them afresh around whichever real accounts exist, and recounts every
 counter. `kindred.local` is a local-only domain, so no email ever goes out to them.
+
 ## Production
 
 `compose.prod.yml` runs Postgres, Redis, the migrations, the API and the frontend in Docker, from
@@ -180,5 +181,28 @@ echo "KINDRED_API_URL=https://kindred.example.com/api" > .env   # baked into the
 docker compose -f compose.prod.yml up -d --build
 ```
 
-Deploy a new version with `git pull` and the same `up -d --build`; migrations run before the API
-starts. Uploaded images live in the `media` volume.
+### GitHub Actions
+
+[Deploy](.github/workflows/deploy.yml) runs on pushes to `main` and manual runs on `main`.
+It connects to `administrator@ssh.duun.me` through Cloudflare Access. A dedicated SSH key can
+only run [the deploy script](scripts/deploy.sh). The server fast-forwards its clean checkout
+to the latest main, builds the Docker image, runs migrations before the API starts and checks
+`/health/ready` (Postgres and Redis) and the frontend homepage.
+
+Set these [Actions secrets](https://github.com/soduno/kindred/settings/secrets/actions) in Kindred.
+
+- `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET` for the Cloudflare Access SSH service token.
+- `DEPLOY_KNOWN_HOSTS` containing the verified host key line for `ssh.duun.me`.
+- `DEPLOY_SSH_KEY` containing a dedicated Kindred private key. Add the public key to
+  `~administrator/.ssh/authorized_keys` with the following prefix.
+
+```text
+restrict,command="/usr/bin/bash /srv/apps/kindred-some/scripts/deploy.sh"
+```
+
+For the first deployment, check out `main` including the script at `/srv/apps/kindred-some`
+and configure the two environment files above. The server account needs Git access to origin,
+Docker Compose, flock and curl. To deploy manually, run `bash /srv/apps/kindred-some/scripts/deploy.sh`.
+
+Uploads persist in the `media` volume. **With `DEMO_LOGIN=true`, recreating the demo-reset
+container resets all accounts and uploads immediately**, in addition to the hourly reset.

@@ -1,5 +1,12 @@
 import { Injectable, Logger, NotFoundException } from "@nestjs/common";
-import { channels, type FeedItem, type Page, type PostDetailDto, type ReplySort, type ServerEvent } from "@some/contracts";
+import {
+  channels,
+  type FeedItem,
+  type Page,
+  type PostDetailDto,
+  type ReplySort,
+  type ServerEvent,
+} from "@some/contracts";
 import { toPage } from "../common/page.js";
 import { NotificationsService } from "../notifications/notifications.service.js";
 import { EventBus } from "../realtime/event-bus.service.js";
