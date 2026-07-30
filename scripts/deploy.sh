@@ -24,7 +24,7 @@ check_http() {
   local address
   address=$("${compose[@]}" port "$1" "$2")
   echo "==> Checking $1"
-  curl -fsS --retry 15 --retry-connrefused --retry-delay 2 --max-time 5 \
+  curl -fsS --retry 15 --retry-all-errors --retry-delay 2 --max-time 5 \
     -o /dev/null "http://$address$3"
 }
 
